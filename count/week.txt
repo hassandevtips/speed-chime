@@ -1,0 +1,1 @@
+Fetched once a week by each installation of Speed Chime that is in use. Only the number of fetches is used.

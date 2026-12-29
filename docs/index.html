@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" class="old">
+<head>
+<meta charset="utf-8">
+<title>Speed Chime: try it and download</title>
+<meta name="description" content="Try Speed Chime in your browser: a free home screen and speed alert app for old Android car screens.">
+<meta property="og:title" content="Speed Chime">
+<meta property="og:description" content="Free home screen and speed alerts for old Android car screens. Try it here.">
+<meta property="og:image" content="https://hassandevtips.github.io/speed-chime/home.png">
+<link rel="icon" href="try/icon.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#150f26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Plain colours and no variables: the browsers of old car screens must be able to read this page too. */
+@font-face{font-family:BarlowCar;src:url(try/barlow_medium.ttf)}
+@font-face{font-family:BarlowCarLight;src:url(try/barlow_light.ttf)}
+*{box-sizing:border-box}
+html{background:#150f26;scroll-behavior:smooth}
+body{margin:0;background:#150f26;color:#f4effd;font:17px/1.5 BarlowCar,system-ui,sans-serif}
+h1,h2,h3,p,ol{margin:0;font-weight:500}
+button,input{font:inherit;color:inherit}
+a{color:#cdb2ff}
+.in{max-width:1080px;margin:0 auto;padding:0 18px}
+.top{padding-top:14px;padding-bottom:14px;overflow:hidden}
+.top img{width:44px;height:44px;border-radius:10px;vertical-align:middle;margin-right:10px}
+.top b{font-size:20px;font-weight:500;vertical-align:middle}
+.top a{float:right;line-height:44px;text-decoration:none}
+h1{font-size:38px;font-size:clamp(36px,7.4vw,68px);line-height:1.04;letter-spacing:-.01em;max-width:14em;text-wrap:balance;margin-top:22px}
+.lead{color:#c9bfdf;font-size:19px;max-width:34em;margin-top:14px}
+.go{margin-top:22px}
+.go a,.go button{display:inline-block;min-height:54px;padding:13px 24px;border-radius:14px;font-size:19px;line-height:28px;margin:0 10px 10px 0;text-decoration:none;cursor:pointer}
+.go a{background:#ffb14a;color:#24160a;border:0}
+.go button{background:#2b1f4a;color:#f4effd;border:1px solid #5b4590}
+.numbers{margin:18px 0 0;padding:0;overflow:hidden}
+.numbers div{float:left;width:50%;min-height:92px;padding-right:10px}
+@media(min-width:700px){.numbers div{width:25%}}
+.numbers dt{color:#c9bfdf;font-size:15px;line-height:1.3}
+.numbers dd{margin:0;font-size:40px;font-size:clamp(34px,7vw,56px);line-height:1.1;color:#ffb14a;font-variant-numeric:tabular-nums}
+.car{position:relative;position:sticky;top:0;z-index:3;margin-top:24px;background:#150f26;padding:8px 6px 10px}
+.glass{position:relative;max-width:960px;max-width:min(960px,max(340px,88vh));margin:0 auto;border:7px solid #07050d;border-radius:20px;background:#07050d;box-shadow:0 0 0 1px #4a3a75,0 18px 50px #7a4dff40;overflow:hidden}
+.glass canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+#toast{max-width:960px;min-height:48px;margin:8px auto 0;padding:0 18px;text-align:center;color:#ffd9a6;line-height:24px;display:flex;align-items:center;justify-content:center}
+#toast[hidden]{display:flex;visibility:hidden}
+h2{font-size:28px;line-height:1.15;margin:34px 0 6px}
+h3{font-size:18px;margin:20px 0 10px}h3:first-child{margin-top:0}
+.dim{color:#c9bfdf}
+.shows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:16px}
+.shows button{display:block;width:100%;text-align:left;padding:14px 16px 14px 52px;border:1px solid #3a2c5f;border-radius:14px;background:#1f1637;cursor:pointer;position:relative}
+.shows button:before{content:"";position:absolute;left:20px;top:21px;border:8px solid transparent;border-left:13px solid #ffb14a;border-right:0}
+.shows span{display:block;color:#c9bfdf;font-size:15px;line-height:1.35;margin-top:2px}
+.shows button[aria-pressed=true]{border-color:#ffb14a;background:#33245a}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 4px}
+.tabs button{flex:none;min-height:46px;padding:8px 18px;border:0;border-bottom:3px solid transparent;background:none;color:#c9bfdf;cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff;border-color:#b48cff}
+.panel{display:none;padding:20px 0 6px;border-top:1px solid #3a2c5f;margin-top:-5px}
+.panel.on,.all .panel{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row+.row{margin-top:10px}
+.row button{min-height:46px;padding:8px 15px;border:0;border-radius:11px;background:#2b1f4a;cursor:pointer}
+.row button[aria-pressed=true]{background:#b48cff;color:#1a0f33}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:#b48cff}
+label{display:block;color:#c9bfdf}label+input+label{margin-top:8px}label b{color:#fff;font-weight:500}
+.drive{display:flex;gap:16px;align-items:center;margin-bottom:12px}.drive div:last-child{flex:1}
+.limit{flex:none;width:78px;height:78px;border-radius:50%;border:10px solid #e23b32;background:#fff;color:#111;display:grid;place-items:center;font-size:27px;line-height:1}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.pics button{padding:5px 5px 8px;text-align:center}.pics img{display:block;width:100%;border-radius:8px;margin-bottom:6px}
+.note{color:#c9bfdf;font-size:15px;margin-top:10px}
+.steps{list-style:none;padding:0;margin-top:18px;counter-reset:n}
+.steps li{position:relative;padding:0 0 22px 62px;counter-increment:n}
+.steps li:before{content:counter(n);position:absolute;left:0;top:-3px;width:42px;height:42px;border-radius:50%;background:#ffb14a;color:#24160a;text-align:center;line-height:42px;font-size:20px}
+.steps li:after{content:"";position:absolute;left:19px;top:46px;bottom:9px;border-left:4px dashed #5b4590}
+.steps li:last-child:after{display:none}
+.steps b{display:block;font-weight:500;font-size:19px}.steps span{color:#c9bfdf}
+.address{display:inline-block;background:#07050d;border:1px solid #4a3a75;border-radius:10px;padding:4px 12px;margin-top:6px;color:#fff;overflow-wrap:anywhere}
+details{border-top:1px solid #3a2c5f;padding:14px 0}details p{color:#c9bfdf;margin-top:8px;max-width:42em}
+summary{cursor:pointer;font-size:19px}
+footer{color:#c9bfdf;font-size:15px;padding-top:26px;padding-bottom:50px}footer p{margin-top:8px;max-width:44em}
+.still{display:none}
+.old .car,.old .needs{display:none}.old .still{display:block;width:100%;max-width:640px;border-radius:14px;margin-top:20px}
+:focus-visible{outline:3px solid #ffb14a;outline-offset:2px}
+@media(min-width:820px){.tabs{margin-left:0;margin-right:0;padding-left:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px}.two h2{margin-top:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* White by day: follows the setting of the phone or computer. Old browsers do not know this and stay dark. */
+@media(prefers-color-scheme:light){
+html,body,.car{background:#fbfafd}body{color:#1b1430}
+a{color:#5b2fc0}
+.lead,.dim,.numbers dt,.shows span,.note,.steps span,details p,footer,label{color:#5a5170}
+.go a{background:#5b2fc0;color:#fff}.go button{background:#fff;color:#1b1430;border-color:#c9bfe2}
+.numbers dd{color:#5b2fc0}
+.glass{box-shadow:0 0 0 1px #d9d2ea,0 18px 44px #5b2fc02e}
+#toast{color:#8a4b00}
+.shows button{background:#fff;border-color:#ddd5ee}.shows button:before{border-left-color:#5b2fc0}.shows button[aria-pressed=true]{border-color:#5b2fc0;background:#f0eafc}
+.tabs button{color:#5a5170}.tabs button[aria-selected=true]{color:#1b1430;border-color:#5b2fc0}
+.panel,details{border-color:#ddd5ee}
+.row button{background:#ece6f8;color:#1b1430}.row button[aria-pressed=true]{background:#5b2fc0;color:#fff}
+label b{color:#1b1430}
+.steps li:before{background:#5b2fc0;color:#fff}.steps li:after{border-left-color:#cfc3ea}
+.address{background:#fff;border-color:#cfc3ea;color:#1b1430}
+:focus-visible{outline-color:#5b2fc0}
+}
+</style>
+</head>
+<body>
+<div class="in top"><img src="try/icon.png" alt=""><b>Speed Chime</b><a href="#install">Install</a></div>
+<div class="in">
+<h1>Your old car screen can look this good</h1>
+<p class="lead">A free home screen with speed alerts for old Android car screens. Made in Pakistan, for Pakistani roads.</p>
+<div class="go"><a id="download" href="SpeedChime-18.4.apk">Download 18.4 (6.5 MB)</a><button type="button" id="tour" class="needs">Take a test drive</button></div>
+<p class="dim">Free now, with every feature. No ads, no account. Android 4.0 to 13.</p>
+<img class="still" src="screen.jpg" alt="The Speed Chime home screen">
+</div>
+<div id="play">
+<div class="car"><div class="glass"><canvas id="screen" width="1280" height="690" role="img" aria-label="The car home screen, live"></canvas></div><div id="toast" role="status">This screen is live. Tap it, or tap Take a test drive.</div></div>
+<div class="in needs">
+<h2>See a feature</h2>
+<p class="dim">Tap one and watch the screen above. Turn your sound on.</p>
+<div class="shows" id="shows"></div>
+<h2>Try everything yourself</h2>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="panel" data-tab="Drive">
+<div class="drive"><div class="limit" id="shown">0</div><div><label for="speed">Speed in km/h</label><input id="speed" type="range" min="0" max="240" value="0"></div></div>
+<div class="row" id="speeds"></div>
+<h3>Gear</h3><div class="row" id="gears"></div><p class="note">Shown in the Glow, Calm, Dots, Pro and Purple themes. When the car does not tell its gear, the app guesses: D while moving, P while standing.</p>
+<h3>Fuel</h3><label for="fuel">Fuel for <b id="fuelOut"></b></label><input id="fuel" type="range" min="0" max="600" step="10" value="400"></div>
+<div class="panel" data-tab="Themes"><div class="row" id="times"></div><div class="row pics" id="families"></div><h3>Screen</h3><div class="row" id="screens"></div></div>
+<div class="panel" data-tab="Voice"><div class="row"><button type="button" id="mute" aria-pressed="false">Mute all alerts</button></div><div class="row" id="languages"></div><div class="row" id="phrases"></div>
+<h3>Headlight reminder</h3><div class="row"><button type="button" id="nightDrive">Night drive, lights off</button><button type="button" id="dayDrive">Morning drive, lights on</button></div><p class="note" id="lightsNote" role="status">At 10 km/h you hear the reminder.</p></div>
+<div class="panel" data-tab="Doors and lights"><div class="row" id="signals"></div>
+<h3>Light on the ground</h3><div class="row" id="grounds"></div><p class="note">Open a door to see it. In the app you can choose your own logo picture. It turns white on dark themes and black on light ones.</p>
+<h3>Door sound</h3><label for="volume">Volume <b id="volumeOut"></b></label><input id="volume" type="range" min="0" max="100" value="60">
+<label for="wait">First beep after <b id="waitOut"></b></label><input id="wait" type="range" min="0" max="60" step="2" value="0">
+<label for="every">Then beep every <b id="everyOut"></b></label><input id="every" type="range" min="2" max="60" step="2" value="4"></div>
+<div class="panel" data-tab="Weather"><div class="row" id="weathers"></div></div>
+<p class="note">Speed, song, weather and signs are samples here. The clock and prayer times are real, for Lahore. The map is a drawing here; the car shows your real map.</p>
+</div>
+</div>
+<div class="in" id="numbers">
+<h2>Speed Chime so far</h2>
+<dl class="numbers"><div><dd>100K+</dd><dt>views on Instagram</dt></div><div><dd id="nDownloads">...</dd><dt>downloads</dt></div><div><dd id="nInstalls">...</dd><dt>cars with the app</dt></div><div><dd id="nWeek">...</dd><dt>in use this week</dt></div></dl>
+<p class="note" id="counted">Live numbers, counted since 29 December 2026. A car counts after it updates to version 17.8 and has been on Wi-Fi.</p>
+</div>
+<div class="in" id="install">
+<h2>Install it in your car</h2>
+<ol class="steps">
+<li><b>Connect the car screen to Wi-Fi</b><span>Your phone's hotspot is enough.</span></li>
+<li><b>Open this page in the car's browser</b><span class="address">hassandevtips.github.io/speed-chime</span></li>
+<li><b>Tap Download</b><span>Or copy the file to a USB stick on a computer.</span></li>
+<li><b>Open the file and tap Install</b><span>Android 7 or older: allow Unknown sources in Settings, Security. Android 8 or newer: tap Settings in the message and turn on Allow from this source.</span></li>
+<li><b>Set it as the home screen</b><span>In Speed Chime tap Settings, Set as home, then choose Speed Chime and Always.</span></li>
+<li><b>Download the map</b><span>Settings, Map and weather. Once, on Wi-Fi. U-turns, signals and speed limits need it.</span></li>
+</ol>
+<h2>Questions</h2>
+<details><summary>Will it work in my car?</summary><p>It needs Android 4.0 to 13 and GPS. Android 14 and newer do not allow it. It is tested in one car so far, a 2019 Corolla on Android 4.2.2. Speed, map, themes and prayer times do not depend on the car. Doors, lights and fuel show only when your car screen reports them, usually through a CAN box. If they do not come by themselves, teach them in Settings: tap Learn and follow the sounds.</p></details>
+<details><summary>It finds no GPS</summary><p>Under a roof that is normal. In the open, tap the GPS message on the home screen: it shows what the screen hears and can restart GPS. If Google Maps finds nothing either, check the GPS antenna behind the screen.</p></details>
+<details><summary>It says "App not installed"</summary><p>Delete the old file and download it again here: versions before 17.3 do not install on every newer screen. If Google Play Protect says the app was made for an older Android, that is true. Tap More details, then Install anyway, if you trust the app.</p></details>
+<details><summary>The car's browser warns about the page</summary><p>Browsers on old Android do not know today's certificates, so they warn about many good pages. If you do not want to continue, download the file on a computer or phone and bring it on a USB stick.</p></details>
+<details><summary>Does it need internet?</summary><p>No. The map, alerts, prayer times and car care work without it. Wi-Fi is used for the first map download, the weather and updates.</p></details>
+<details><summary>What does it send?</summary><p>Never your name, number plate, place or trips. On Wi-Fi the app can send a random number, its version, the Android version, the screen model and the car you choose, so the developer can count cars and versions. You can switch this off in Settings, Update and about.</p></details>
+</div>
+<footer class="in"><p><a href="https://github.com/hassandevtips/speed-chime/issues">Ask for a feature or report a problem</a> &nbsp; <a href="https://github.com/hassandevtips/speed-chime">All features on GitHub</a></p>
+<p>© Hassan Shahzad. Not connected to any car maker. Fonts: Barlow, Amiri Quran (SIL Open Font License).</p></footer>
+<script>
+// Written for old browsers too. Live counters: each tap on Download adds one here, and the app adds the cars.
+(function () {
+  var counter = "https://abacus.jasoncameron.dev/", name = "/hassandevtips-speed-chime/", week = Math.floor(new Date().getTime() / 6048e5);
+  function ask(what, key, use) {
+    var x = new XMLHttpRequest();
+    x.onload = function () { if (x.status === 200) use(JSON.parse(x.responseText).value); };
+    x.open("GET", counter + what + name + key); x.send();
+  }
+  function show(id) { return function (n) { document.getElementById(id).innerHTML = String(n).replace(/\B(?=(\d{3})+$)/g, ","); }; }
+  document.getElementById("download").onclick = function () { ask("hit", "downloads", show("nDownloads")); };
+  ask("get", "downloads", show("nDownloads"));
+  ask("get", "installs", show("nInstalls"));
+  // A new week begins at zero, so the last full week counts until this one is ahead.
+  var most = 0, inUse = function (n) { if (n > most) show("nWeek")(most = n); };
+  ask("get", "week-" + week, inUse); ask("get", "week-" + (week - 1), inUse);
+})();
+</script>
+<script src="try/android.js"></script>
+<script src="try/car-screen.js"></script>
+<script>
+document.documentElement.classList.remove("old"); // this browser understands the preview; others see only Download and the steps
+{
+  const $ = id => document.getElementById(id), screen = $("screen"), W = screen.width, H = screen.height;
+  const FAMILIES = ["Classic", "Map", "Horizon", "Full info", "Neon", "Mountains", "Desert", "Royal", "Electric", "Pro", "Purple", "Calm", "Dots", "Glow"], TIMES = ["Night", "Dusk", "Day"];
+  const SIGNALS = [[0, "Right front door", "Right front door is open"], [1, "Left front door", "Left front door is open"], [4, "Boot", "Boot is open"], [14, "Bonnet", "Bonnet is open"], [5, "Headlights"], [11, "High beam"], [12, "Fog lights"], [7, "Left indicator"], [8, "Right indicator"], [6, "Brake"]];
+  SIGNALS[0][0] = 1; SIGNALS[1][0] = 0;
+  const WEATHER = [["Clear", 0, 24, 24000, false], ["Clouds", 3, 17, 20000, false], ["Fog now", 45, 9, 150, false], ["Fog later", 2, 13, 20000, true], ["Rain", 63, 16, 9000, false], ["Storm", 95, 21, 8000, false], ["Snow", 73, -2, 3000, false]];
+  const day = matchMedia("(prefers-color-scheme: light)"); // the car screen starts as bright as the page
+  const state = { family: 10, time: day.matches ? 2 : 0, speed: 0, open: new Set(), weather: 3, widgets: false, muted: false, music: true, message: true, body: 0, color: 1 };
+  const PHRASES = [["voice", "Slow down"], ["break", "Take a break"], ["lights", "Lights on"], ["off", "Lights off"], ["check", "Check the lights"], ["fog", "Fog"], ["rain", "Rain soon"], ["camera", "Speed camera"], ["bend", "Sharp bend"], ["fuel", "Fuel low"], ["pump", "Fuel station"], ["door_fr", "Door open"], ["boot", "Boot open"], ["indicator", "Indicator on"], ["leaving", "Take your phone"], ["service", "Service due"], ["prayer", "Prayer time"], ["door_fl", ""], ["bonnet", ""]], LANGUAGES = ["en", "hi"];
+  let language = 0, dark = null, lightsPending = null, times = 0;
+  const lit = new Set(); // what the car reports as on
+  const BODIES = [12, 0, 1, 2, 3, 4, 5]; // 3D sedan first
+  let car, target = null, lift = 0;
+
+  // --- sounds: the app's own files
+  const sounds = {}; let audio, doorOpened = 0, doorBeeped = 0, alerted = 0, busyUntil = 0;
+  let output, wanted = 0;
+  const FILES = ["chime_1", "door", "voice_en", "chime_2", ...PHRASES.flatMap(p => [p[0] + "_en", p[0] + "_hi"])], loads = {};
+  /** Loads a file once and tries again when the connection fails. */
+  const load = name => loads[name] ||= fetch("try/" + name + ".mp3").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { delete loads[name]; throw e; });
+  /** Must be called in a tap: phones allow sound only then. */
+  function wake() {
+    if (!audio) {
+      if (navigator.audioSession) navigator.audioSession.type = "playback"; // iPhone: sound also with the silent switch on
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      output = audio.createDynamicsCompressor(); output.threshold.value = -8; output.ratio.value = 12; output.connect(audio.destination);
+      const s = audio.createBufferSource(); s.buffer = audio.createBuffer(1, 1, 22050); s.connect(audio.destination); s.start(); // opens the sound on older iPhones
+      (async () => { for (const n of [...new Set(FILES)]) await ready(n).catch(() => {}); })(); // the rest one after another, for slow connections
+    }
+    if (audio.state !== "running") audio.resume().catch(() => {});
+  }
+  const decoded = {};
+  /** An old iPhone knows only the form with two functions. */
+  const ready = name => decoded[name] ||= load(name).then(b => new Promise((ok, no) => audio.decodeAudioData(b.slice(0), ok, no))).then(b => sounds[name] = b).catch(e => { delete decoded[name]; throw e; });
+  function sound(name, volume, at) { const s = audio.createBufferSource(), g = audio.createGain(); s.buffer = sounds[name]; g.gain.value = volume; s.connect(g); g.connect(output); s.start(at); return s; }
+  /** The chime, then the words, as in the app. */
+  function say(phrase, chime, volume, times) {
+    if (state.muted) return true; // the warning still shows
+    const words = phrase + "_" + LANGUAGES[language];
+    if (!audio || audio.state !== "running") return false;
+    if (!sounds[words] || !sounds[chime]) { ready(words).catch(() => {}); ready(chime).catch(() => {}); return false; }
+    play(chime, volume, times); playing.push(sound(words, 1.8, audio.currentTime + times)); return true;
+  }
+  let playing = [];
+  function play(name, volume, times = 1) {
+    if (state.muted) return true;
+    if (!audio || audio.state !== "running" || !sounds[name]) return false;
+    for (let i = 0; i < times; i++) playing.push(sound(name, volume, audio.currentTime + i));
+    playing = playing.slice(-12); return true;
+  }
+  function hush() { for (const s of playing) try { s.stop(); } catch (e) {} playing = []; }
+  function mute(on) {
+    state.muted = on; if (car) car.muted$_boolean(on); if (on) hush();
+    $("mute").textContent = on ? "Muted. Tap for sound" : "Mute all alerts"; $("mute").setAttribute("aria-pressed", on);
+  }
+  const muteAndTell = on => { mute(on); tellUser(on ? "Alert sounds are off. Warnings still show. Tap Muted to switch them on." : "Alert sounds are on."); };
+  /** For a button: stops what is heard, loads what is missing, then speaks. The last tap wins. */
+  async function speakNow(phrase) {
+    if (state.muted) { tellUser("Alert sounds are muted. Tap Muted on the screen first."); return; }
+    wake(); const mine = ++wanted, words = phrase + "_" + LANGUAGES[language];
+    hush();
+    if (!sounds[words]) tellUser("Loading the voice...");
+    try { await Promise.all([ready("chime_1"), ready(words)]); } catch (e) { if (mine === wanted) tellUser("The voice could not be loaded. Check your internet and tap again."); return; }
+    for (let i = 0; audio.state !== "running" && i < 20; i++) await new Promise(ok => setTimeout(ok, 100));
+    if (mine !== wanted) return;
+    if (say(phrase, "chime_1", .7, 1)) { busyUntil = performance.now() + 5000; tellUser("Playing. No sound? Turn the volume up and the silent switch off."); } else tellUser("Your phone blocked the sound. Tap once more.");
+  }
+  let userTimer = 0;
+  function tellUser(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(userTimer); userTimer = setTimeout(() => t.hidden = true, 5000); }
+  const DOORS = { 1: "door_fr", 0: "door_fl", 2: "boot", 3: "bonnet" }; // by button
+  let doorSaid = false, wasLow = false, moved = false, left = false;
+  function helpers(now) {
+    if (now < busyUntil || !audio) return;
+    const tell = (phrase, text, chime = "chime_1", times = 1) => { if (!say(phrase, chime, .7, times)) return false; car.notice$_String(text); busyUntil = now + times * 1000 + 4000; return true; };
+    if (state.speed > 20) { moved = true; left = false; }
+    if (!state.open.size) doorSaid = false;
+    else if (state.speed >= 10 && !doorSaid) { const n = [...state.open][0]; doorSaid = tell(["door_fr", "door_fl", "boot", "bonnet"][n], SIGNALS[n][2], "chime_2", 3); if (doorSaid) return; }
+    if (moved && !left && state.speed < 3 && state.open.has(0)) { left = tell("leaving", "Take your phone with you"); if (left) { moved = false; return; } }
+    const low = $("fuel").value <= 50; if (low && !wasLow && tell("fuel", "Fuel is low")) { wasLow = true; return; } if (!low) wasLow = false;
+    if (car.indicatorDue$()) { tell("indicator", "Your indicator is still on"); return; }
+    const road = car.roadDue$(); if (road >= 0) tell(road === 8 ? "camera" : road === 13 ? "pump" : "bend", road === 8 ? "Speed camera ahead, slow down" : road === 13 ? "Fuel station ahead" : "Sharp bend ahead, slow down");
+  }
+  function listen(now) {
+    helpers(now);
+    const level = state.speed > 100 ? 2 : state.speed > 80 ? 1 : 0;
+    if (level > alerted && say("voice", level === 1 ? "chime_1" : "chime_2", .7, 5)) { alerted = level; busyUntil = now + 7000; }
+    if (level < alerted) alerted = level;
+    if (dark !== null && car.lightsDue$_boolean_boolean(dark, lit.has(4))) { lightsPending = "lights"; car.notice$_String("Turn on your headlights"); $("lightsNote").textContent = `${++times > 1 ? "Second and last reminder. " : "First reminder. With the lights still off it comes once more after 15 seconds, then stays quiet. "}Now switch on Headlights below.`; }
+    if (dark !== null && car.lightsOffDue$_boolean_boolean(dark, lit.has(4)) && state.weather < 2) { lightsPending = "off"; car.notice$_String("Turn off your headlights"); $("lightsNote").textContent = `${++times > 1 ? "Second and last reminder. " : "First reminder. With the lights still on it comes once more after 15 seconds, then stays quiet. "}Now switch off Headlights below.`; }
+    if (lightsPending && now >= busyUntil && say(lightsPending, "chime_1", .7, 1)) { lightsPending = null; busyUntil = now + 4000; }
+    if (!state.open.size) { doorOpened = doorBeeped = 0; return; }
+    doorOpened ||= now;
+    if (now >= busyUntil && now - doorOpened >= $("wait").value * 1000 && now - doorBeeped >= $("every").value * 1000 && play("door", $("volume").value / 100)) doorBeeped = now;
+  }
+
+  // --- controls
+  function buttons(id, names, pressed, click) {
+    const box = $(id); box.replaceChildren(...names.map((name, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.onclick = () => { wake(); click(i, b); draw(); }; return b; }));
+    const draw = () => [...box.children].forEach((b, i) => { const p = pressed(i); if (p !== null) b.setAttribute("aria-pressed", p); }); draw(); return draw;
+  }
+  function setSpeed(v) { state.speed = Math.round(v); $("speed").value = v; $("shown").textContent = state.speed; car.speed$_int(state.speed); }
+  const look = () => car.look$_int(state.family * 3 + state.time);
+  const weather = () => { const [, code, degrees, metres, later] = WEATHER[state.weather]; car.weather$_int_double_double_boolean(code, degrees, metres, later); };
+
+  // --- what the car draws around the app's own views: map, buttons, bar with the apps
+  const hex = c => css(c), unit = Math.min(W / 800, H / 480), side = (W / unit - 800) / 2, over = (H / unit - 480) / 2;
+  function map(g, theme, open) {
+    const l = open ? 292 : 306, t = open ? -over : 10, r = open ? 800 + side : 790 + side, b = open ? 393 + over : 384;
+    g.save(); g.beginPath(); g.roundRect(l, t, r - l, b - t, open ? 0 : 18); g.clip();
+    g.fillStyle = theme._light ? "#eef0ea" : "#1b2027"; g.fillRect(l, t, r - l, b - t);
+    const e = lift * lift * (3 - 2 * lift), zoom = 1.5 * Math.pow(2, -1.4 * e), x = (l + r) / 2, y = (t + b) / 2 - 20, go = car.metres$() * .9;
+    g.translate(x, y); g.scale(zoom, zoom); g.rotate(-.35); g.translate(0, go % 1620);
+    g.fillStyle = theme._light ? "#cfe5c4" : "#22352b"; for (let k = -3; k < 3; k++) { g.fillRect(90, k * 540 - 160, 150, 110); g.fillRect(-420, k * 540 + 90, 190, 150); }
+    g.strokeStyle = theme._light ? "#fff" : "#39424d"; g.lineWidth = 9; g.beginPath();
+    for (let k = -20; k < 14; k++) { g.moveTo(-1100, k * 108); g.lineTo(1100, k * 108); } for (let k = -8; k <= 8; k++) { g.moveTo(k * 135, -2200); g.lineTo(k * 135, 1500); } g.stroke();
+    g.strokeStyle = theme._light ? "#f6c469" : "#6b5a34"; g.lineWidth = 17; g.beginPath(); g.moveTo(0, -2600); g.lineTo(0, 1700); for (let k = -4; k < 4; k++) { g.moveTo(-1100, k * 540); g.lineTo(1100, k * 540); } g.stroke();
+    g.setTransform(unit, 0, 0, unit, side * unit, over * unit);
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, 20, 0, 7); g.fill(); g.fillStyle = hex(theme._accent); g.save(); g.translate(x, y); g.rotate(-.35); g.beginPath(); g.moveTo(0, -14); g.lineTo(10, 11); g.lineTo(0, 5); g.lineTo(-10, 11); g.fill(); g.restore();
+    if (open) { const f = g.createLinearGradient(l, 0, l + 44, 0); f.addColorStop(0, hex(theme._skyTop)); f.addColorStop(1, hex(theme._skyTop & 0xFFFFFF)); g.fillStyle = f; g.fillRect(l, t, 44, b - t); }
+    g.restore();
+    const i = car._info, w = i._weather, text = `${w._temperature}° ${w._outlook.startsWith("Fog") ? w._outlook : w._words}   ·   ${i._prayer} ${i._prayerTime}`;
+    pill(g, theme, 318, 20, text); label(g, "Sample map", r - 14, b - (open ? 14 : 10), theme, "right", 12);
+  }
+  function label(g, text, x, y, theme, align, size) { g.font = `${size}px BarlowCar`; g.textAlign = align; g.fillStyle = hex(theme._dim); g.fillText(text, x, y); }
+  function pill(g, theme, x, y, text) { g.font = "15px BarlowCar"; const w = g.measureText(text).width + 28; g.fillStyle = theme._light ? "#fffffff0" : "#202329e0"; g.beginPath(); g.roundRect(x, y, w, 34, 17); g.fill(); g.textAlign = "left"; g.fillStyle = hex(theme._text); g.fillText(text, x + 14, y + 22); }
+  let songKeys = null; // where the song buttons are now
+  function keys(g, theme, x, y, step) {
+    songKeys = [x, y, step];
+    g.fillStyle = hex(theme._text);
+    for (const [k, d] of [[-1, -1], [1, 1]]) { g.beginPath(); g.moveTo(x + k * step + d * 8, y); g.lineTo(x + k * step - d * 6, y - 9); g.lineTo(x + k * step - d * 6, y + 9); g.fill(); g.fillRect(x + k * step + (d > 0 ? 8 : -10.5), y - 9, 2.5, 18); }
+    if (state.music) { g.fillRect(x - 7, y - 10, 5, 20); g.fillRect(x + 2, y - 10, 5, 20); } else { g.beginPath(); g.moveTo(x - 6, y - 11); g.lineTo(x + 11, y); g.lineTo(x - 6, y + 11); g.fill(); }
+  }
+  const DOCK = ["Map", "Music", "Phone", "Camera", "Radio", "Mute", "Widgets", "Apps"];
+  function dock(g, theme) {
+    const top = 392 + over, pad = theme._style.ordinal() > 4 ? 64 : 16, wide = (800 + 2 * side - 2 * pad) / DOCK.length, scene = theme._style.ordinal() === 2 || theme._style.ordinal() === 4;
+    if (theme._style.ordinal() > 4) { g.fillStyle = hex(theme.card$()); g.beginPath(); g.roundRect(56 - side, top + 6, 688 + 2 * side, 73, 22); g.fill(); }
+    else { g.fillStyle = scene ? theme._light ? "#ffffffb8" : "#0b1218c0" : hex(theme._light ? theme._skyTop : theme._roadNear); g.fillRect(-side, top, 800 + 2 * side, 89); }
+    DOCK.forEach((n, i) => { const x = pad - side + wide * (i + .5), y = top + 32, off = n === "Mute" && state.muted, ink = off ? "#ff4b3e" : hex(theme._text); g.strokeStyle = ink; g.lineWidth = 2; g.lineJoin = g.lineCap = "round"; g.beginPath();
+      [() => { g.moveTo(x - 12, y - 8); g.lineTo(x - 4, y - 11); g.lineTo(x + 4, y - 8); g.lineTo(x + 12, y - 11); g.lineTo(x + 12, y + 8); g.lineTo(x + 4, y + 11); g.lineTo(x - 4, y + 8); g.lineTo(x - 12, y + 11); g.closePath(); g.moveTo(x - 4, y - 11); g.lineTo(x - 4, y + 8); g.moveTo(x + 4, y - 8); g.lineTo(x + 4, y + 11); },
+       () => { g.arc(x - 6, y + 7, 4, 0, 7); g.moveTo(x - 2, y + 7); g.lineTo(x - 2, y - 10); g.lineTo(x + 10, y - 12); g.lineTo(x + 10, y + 4); g.moveTo(x + 10, y + 4); g.arc(x + 6, y + 4, 4, 0, 7); },
+       () => g.roundRect(x - 7, y - 12, 14, 24, 3), () => { g.roundRect(x - 13, y - 8, 26, 18, 4); g.moveTo(x + 5, y + 1); g.arc(x, y + 1, 5, 0, 7); },
+       () => { g.roundRect(x - 13, y - 6, 26, 16, 3); g.moveTo(x - 8, y - 6); g.lineTo(x + 8, y - 13); g.moveTo(x + 10, y + 2); g.arc(x + 6, y + 2, 4, 0, 7); },
+       () => { g.moveTo(x - 13, y - 4); g.lineTo(x - 8, y - 4); g.lineTo(x - 1, y - 11); g.lineTo(x - 1, y + 11); g.lineTo(x - 8, y + 4); g.lineTo(x - 13, y + 4); g.closePath();
+         if (off) { g.moveTo(x + 4, y - 5); g.lineTo(x + 13, y + 5); g.moveTo(x + 13, y - 5); g.lineTo(x + 4, y + 5); } else for (const r of [6, 12]) { g.moveTo(x + 1 + r * .64, y - r * .77); g.arc(x + 1, y, r, -.88, .88); } },
+       () => { for (const [a, b] of [[-11, -11], [2, -11], [-11, 2], [2, 2]]) g.roundRect(x + a, y + b, 9, 9, 2); }, () => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { g.moveTo(x + a * 9 + 1.5, y + b * 9); g.arc(x + a * 9, y + b * 9, 1.5, 0, 7); } }][i](); g.stroke();
+      g.font = "15px BarlowCar"; g.textAlign = "center"; g.fillStyle = ink; g.fillText(off ? "Muted" : n, x, top + 66); });
+  }
+
+  const canvas = new Canvas(screen); let before = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (now - before < 30) return;
+    const seconds = Math.min(.1, (now - before) / 1000); before = now;
+    if (target !== null) { const d = target - state.speedReal; if (Math.abs(d) < .5) { setSpeed(target); target = null; } else { state.speedReal += Math.sign(d) * Math.min(Math.abs(d), 18 * seconds); setSpeed(state.speedReal); } }
+    const g = canvas.g, theme = car._theme, style = theme._style.ordinal();
+    lift = Math.max(0, Math.min(1, lift + (car.bird$() ? 1 : -1) * seconds / 3.5));
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    car.draw$_Canvas_boolean(canvas, state.widgets);
+    g.setTransform(unit, 0, 0, unit, side * unit, over * unit);
+    if (!state.widgets) {
+      if (style === 1) { map(g, theme, theme._open); g.setTransform(1, 0, 0, 1, 0, 0); car.strip$_Canvas_float_float_float_float(canvas, 318, 282, 778 + side, 354); g.setTransform(unit, 0, 0, unit, side * unit, over * unit); }
+      if (style === 7) keys(g, theme, 18 - side + 111, 346, 60); else if (style === 6) keys(g, theme, (790 + side + 542) / 2, 324, 56); else if (style === 5) keys(g, theme, 800 + side - 14 - 99, 354, 60); else if (style === 0) keys(g, theme, 658, 80, 60); else if (style === 4) keys(g, theme, 562 + 92 + (786 + side - 6 - 654) / 2, 115, 38); else if (style === 2) keys(g, theme, 800 + side - 119, 339, 60); else keys(g, theme, (style === 1 ? 778 : 790) + side - 87, style === 1 ? 318 : 343, 50);
+      if (style < 4) label(g, "Car care", 20 - side, 28, theme, "left", 16); if (style !== 1) label(g, "Theme", 780 + side, 28, theme, "right", 16);
+    }
+    dock(g, theme);
+    listen(now);
+  }
+
+  async function begin() {
+    await Promise.all([document.fonts.load("20px BarlowCar"), document.fonts.load("20px BarlowCarLight"), ...["bismillah", "salam", "mashallah", "car_base", "car_paint", "car_top_base", "car_top_paint"].map((n, i) => new Promise((ok, no) => { const p = new Image(); p.onload = () => { pictures[i + 1] = p; ok(); }; p.onerror = no; p.src = "try/" + n + ".png"; }))]);
+    car = new Web().$i_int_int(W, H);
+    weather(); look(); car.song$_boolean(true); setSpeed(0); car.start$();
+    $("speed").oninput = e => { wake(); target = null; setSpeed(+e.target.value); };
+    buttons("speeds", ["Stop", "City 30", "Road 62", "Fast 90", "Motorway 115"], () => null, i => { state.speedReal = state.speed; target = [0, 30, 62, 90, 115][i]; });
+    const drawFamilies = buttons("families", FAMILIES, i => i === state.family, i => { state.family = i; look(); });
+    [...$("families").children].forEach(b => { const p = new Image(); p.alt = ""; p.loading = "lazy"; p.width = 372; p.height = 200; p.style.height = "auto"; b.prepend(p); });
+    const showPictures = () => [...$("families").children].forEach((b, i) => { b.firstChild.src = "try/themes/" + (i * 3 + state.time) + ".jpg"; });
+    showPictures();
+    const drawnTimes = buttons("times", TIMES, i => i === state.time, i => { state.time = i; look(); showPictures(); }), drawTimes = () => { drawnTimes(); showPictures(); };
+    const on = lit;
+    const setOff = night => { wake(); state.time = night ? 0 : 2; look(); drawTimes(); if (on.has(4) === night) { night ? on.delete(4) : on.add(4); car.signal$_int_boolean(5, !night); drawSignals(); } if (!night) { state.weather = 0; weather(); drawWeathers(); } dark = night; times = 0; lightsPending = null; car.newDrive$(); setSpeed(0); state.speedReal = 0; target = 45; $("lightsNote").textContent = night ? "Setting off in the dark, lights off..." : "Setting off by day, lights on..."; toScreen(); };
+    $("nightDrive").onclick = () => setOff(true); $("dayDrive").onclick = () => setOff(false);
+    buttons("languages", ["English", "Hindi / Urdu"], i => i === language, i => { language = i; });
+    buttons("phrases", PHRASES.map(p => p[1]).filter(n => n), () => null, i => speakNow(PHRASES[i][0]));
+    const fuel = () => { car.fuel$_int(+$("fuel").value); $("fuelOut").textContent = $("fuel").value + " km"; }; $("fuel").oninput = fuel; fuel();
+    const drawSignals = buttons("signals", SIGNALS.map(s => s[1]), i => on.has(i), i => { on.has(i) ? on.delete(i) : on.add(i); car.signal$_int_boolean(SIGNALS[i][0], on.has(i)); if (SIGNALS[i][2]) { on.has(i) ? state.open.add(i) : state.open.delete(i); car.tellCar$_String(state.open.size ? SIGNALS[[...state.open].pop()][2] : ""); } });
+    let ground = 0; const GROUNDS = [["Wings", 2], ["Star of light", 3], ["My car", 1], ["Off", 4]];
+    const shine = () => car.light$_int_String(GROUNDS[ground][1], GROUNDS[ground][0]); shine();
+    buttons("grounds", GROUNDS.map(x => x[0]), i => i === ground, i => { ground = i; shine(); if (!state.open.size) signal(0, true); });
+    let gear = -1; buttons("gears", ["Not known", "P", "R", "N", "D"], i => i - 1 === gear, i => { gear = i - 1; car.gear$_int(gear); });
+    const drawWeathers = buttons("weathers", WEATHER.map(w => w[0]), i => i === state.weather, i => { state.weather = i; weather(); });
+    let paint = buttons("screens", ["Widgets page", "Music", "Bismillah", "Next car", "Next colour", "Start again"], i => i === 0 ? state.widgets : i === 1 ? state.music : i === 2 ? state.message : null, i => {
+      if (i === 0) state.widgets = !state.widgets; if (i === 1) car.song$_boolean(state.music = !state.music); if (i === 2) { state.message = !state.message; car.message$_int(state.message ? 0 : -1); }
+      if (i === 3) state.body = (state.body + 1) % BODIES.length; if (i === 4) state.color = state.color % 8 + 1; if (i === 3 || i === 4) car.car$_int_int(BODIES[state.body], state.color); if (i === 5) { state.widgets = false; car.start$(); } });
+    for (const [id, unitName] of [["volume", "%"], ["wait", " s"], ["every", " s"]]) { const show = () => $(id + "Out").textContent = $(id).value + unitName; $(id).oninput = show; show(); $(id).onchange = () => { wake(); if (id === "volume") play("door", $(id).value / 100); }; }
+    let before = 10; // theme before the map
+    const setFamily = f => { state.family = f; look(); drawFamilies(); };
+    const DOCKED = [() => { if (state.widgets) state.widgets = false; if (state.family === 1) setFamily(before); else { before = state.family; setFamily(1); } }, () => { car.song$_boolean(state.music = !state.music); tellUser(state.music ? "Music plays" : "Music paused"); }, ...["Phone opens the calls of your car screen", "Camera shows the front or reverse camera of your car", "Radio opens the radio of your car screen"].map(t => () => tellUser(t + ". Not possible in this preview.")), () => muteAndTell(!state.muted), () => { state.widgets = !state.widgets; }, () => tellUser("Apps shows all apps of your car screen. Not possible in this preview.")];
+    screen.onclick = e => {
+      wake(); const r = screen.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H, x = px / unit - side, y = py / unit - over, near = (a, b, d) => Math.abs(x - a) < d && Math.abs(y - b) < 32;
+      if (y > 392 + over) DOCKED[Math.max(0, Math.min(DOCKED.length - 1, Math.floor((px / unit - (state.family > 10 ? 64 : 16)) / (W / unit - (state.family > 10 ? 128 : 32)) * DOCKED.length)))]();
+      else if (state.widgets) state.widgets = false;
+      else if (songKeys && near(songKeys[0], songKeys[1], songKeys[2] * 1.5)) { const k = Math.round((x - songKeys[0]) / songKeys[2]); if (k) { state.music = true; car.nextSong$_int(k); } else car.song$_boolean(state.music = !state.music); }
+      else if (y < 50 - over && x > 690 + side) setFamily((state.family + 1) % FAMILIES.length);
+      else if (y < 50 - over && x < 110 - side) tellUser("Car care keeps your oil, tyres, service and fuel. It opens in the app.");
+      else tellUser("Tap Theme or a button on the screen.");
+      paint();
+    };
+    document.addEventListener("visibilitychange", () => { if (audio && !document.hidden) wake(); });
+    for (const n of ["chime_1", "door", "voice_en", "lights_en"]) load(n).catch(() => {});
+
+    // --- one tap shows a feature: what happens, when, and the words under the screen. Any other tap ends it.
+    let show = 0;
+    $("mute").onclick = () => { wake(); muteAndTell(!state.muted); };
+    const signal = (i, want) => { if (on.has(i) !== want) $("signals").children[i].click(); };
+    const go = v => { state.speedReal = state.speed; target = v; }, tank = km => { $("fuel").value = km; fuel(); };
+    const clean = () => { mute(false); state.widgets = false; [...on].forEach(i => signal(i, false)); dark = null; tank(400); state.weather = 3; weather(); drawWeathers(); state.time = day.matches ? 2 : 0; setFamily(10); drawTimes(); };
+    const colour = () => { state.color = state.color % 8 + 1; car.car$_int_int(BODIES[state.body], state.color); };
+    const SHOWS = [
+      ["Speed alert", "A chime and a voice when you go too fast", [[0, () => go(92), "Speeding up. The alert comes above 80."], [7000, () => {}, "Chime first, then the voice says slow down."], [13000, () => go(40), "Back to a safe speed."]]],
+      ["U-turns, signals, cameras", "Told before you reach them", [[0, () => { setSpeed(30); go(62); }, "Look under the clock: signs with their distance."], [7000, () => {}, "The road is live. Above 40 the view rises."], [14000, () => go(0), "Needs the free offline map in the car."]]],
+      ["Night without headlights", "It reminds you to switch them on", [[0, () => setOff(true), "Driving off at night with the lights off..."], [9000, () => signal(4, true), "Lights on. The reminder stops."], [13000, () => go(0), ""]]],
+      ["Open door", "See which one, with a light on the ground", [[0, () => { go(0); signal(0, true); }, "The right front door is open."], [6500, () => signal(2, true), "Now the boot too."], [11000, () => { signal(0, false); signal(2, false); }, "Closed. Works when your car screen reports its doors."]]],
+      ["Mute button", "One tap switches all alert sounds off", [[0, () => go(92), "Too fast, so the alert is coming..."], [7500, () => mute(true), "Mute. The sound stops at once, the warning stays on the screen."], [13000, () => { mute(false); go(40); }, "Tap again, and the sounds are back."]]],
+      ["42 themes", "14 styles, each for day, dusk and night", [[0, () => { state.time = 0; setFamily(13); drawTimes(); }, "New: Glow, night"], [2500, () => { state.time = 0; setFamily(4); drawTimes(); }, "Neon, night"], [5000, () => { state.time = 1; setFamily(6); drawTimes(); }, "Desert, dusk"], [7500, () => { state.time = 2; setFamily(1); drawTimes(); }, "Map, day"], [10000, () => { state.time = 0; setFamily(10); drawTimes(); }, "Purple, night. It can switch by itself."]]],
+      ["Your car, your colour", "Pick the shape and the paint", [[0, colour, "Eight colours..."], [1300, colour, "Eight colours..."], [2600, colour, "Eight colours..."], [3900, () => { state.body = (state.body + 1) % BODIES.length; colour(); }, "...and different body shapes."], [5600, () => { state.body = (state.body + 1) % BODIES.length; colour(); }, "...and different body shapes."], [7600, () => { state.body = 0; state.color = 1; car.car$_int_int(BODIES[0], 1); }, "Your choice stays."]]],
+      ["Fuel running low", "A voice before it gets late", [[0, () => tank(40), "Fuel for 40 km left."], [7000, () => tank(400), "Works when your car screen reports the range."]]],
+      ["Fog and rain", "The weather on the road ahead", [[0, () => { go(45); state.weather = 2; weather(); drawWeathers(); }, "Fog."], [4500, () => { state.weather = 4; weather(); drawWeathers(); }, "Rain."], [9000, () => { state.weather = 3; weather(); drawWeathers(); go(0); }, "The last forecast stays without internet."]]]];
+    const TOUR = [[0, () => { car.start$(); }, "Your car starts, and the screen greets you."], [6500, () => go(62), "Drive off. Signs show U-turns, signals and cameras ahead."], [16000, () => go(92), "Too fast..."], [22500, () => {}, "...so it chimes and tells you to slow down."], [29000, () => go(45), "Good. Now another look:"], [31000, () => { state.time = 2; setFamily(2); drawTimes(); }, "Horizon, for the day."], [34500, () => { state.time = 0; setFamily(4); drawTimes(); }, "Neon, for the night."], [38000, () => { setFamily(10); go(0); }, "You park..."], [42500, () => signal(0, true), "...and open the door. It shows which one."], [48500, () => signal(0, false), "That was the test drive. Now try it yourself, or install it."]];
+    function toScreen() { const y = $("play").offsetTop; if (scrollY > y || scrollY < y - 260) scrollTo({ top: y, behavior: "smooth" }); }
+    const tiles = [];
+    function end() { show++; tiles.forEach(b => b.setAttribute("aria-pressed", false)); $("tour").textContent = "Take a test drive"; }
+    function run(steps, button) {
+      end(); clean(); wake(); toScreen(); const mine = show; if (button) button.setAttribute("aria-pressed", true); else $("tour").textContent = "Stop the test drive";
+      for (const [at, act, words] of steps) setTimeout(() => { if (mine !== show) return; act(); if (words) { tellUser(words); clearTimeout(userTimer); } }, at);
+      setTimeout(() => { if (mine === show) { end(); userTimer = setTimeout(() => $("toast").hidden = true, 1500); } }, steps[steps.length - 1][0] + 3500);
+    }
+    for (const [name, words, steps] of SHOWS) {
+      const b = document.createElement("button"), s = document.createElement("span"); b.type = "button"; b.append(name, s); s.textContent = words; b.setAttribute("aria-pressed", false);
+      b.onclick = () => run(steps, b); tiles.push(b); $("shows").append(b);
+    }
+    $("tour").onclick = () => { if ($("tour").textContent.startsWith("Stop")) { end(); go(0); tellUser("Stopped. The screen is yours."); } else run(TOUR, null); };
+    document.addEventListener("pointerdown", e => { if (e.isTrusted && e.target.closest(".row, .glass, input")) end(); });
+
+    day.addEventListener && day.addEventListener("change", () => { state.time = day.matches ? 2 : 0; look(); drawTimes(); });
+
+    // --- the controls, one group at a time
+    const panels = [...document.querySelectorAll(".panel")], open = n => { panels.forEach((p, i) => p.classList.toggle("on", i === n)); [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-selected", i === n)); };
+    panels.forEach((p, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = p.dataset.tab; b.onclick = () => open(i); $("tabs").append(b); });
+    open(0);
+    requestAnimationFrame(frame);
+  }
+  begin().catch(e => { document.documentElement.classList.add("old"); throw e; }); // then the picture and the steps are enough
+}
+</script>
+</body>
+</html>

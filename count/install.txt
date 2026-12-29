@@ -1,0 +1,1 @@
+Fetched once for each installation of Speed Chime. Only the number of fetches is used.
