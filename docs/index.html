@@ -12,109 +12,173 @@
 <meta name="theme-color" content="#150f26" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-/* Plain colours and no variables: the browsers of old car screens must be able to read this page too. */
-@font-face{font-family:BarlowCar;src:url(try/barlow_medium.ttf)}
-@font-face{font-family:BarlowCarLight;src:url(try/barlow_light.ttf)}
+/* Plain colours, no CSS variables: the browsers of old car screens must read this page too. Modern phones get the full look. */
+@font-face{font-family:BarlowCar;src:url(try/barlow_medium.ttf);font-display:swap}
+@font-face{font-family:BarlowCarLight;src:url(try/barlow_light.ttf);font-display:swap}
 *{box-sizing:border-box}
-html{background:#150f26;scroll-behavior:smooth}
-body{margin:0;background:#150f26;color:#f4effd;font:17px/1.5 BarlowCar,system-ui,sans-serif}
-h1,h2,h3,p,ol{margin:0;font-weight:500}
+html{background:#0a0a0c;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0a0a0c;color:#f3f3f6;font:17px/1.6 BarlowCar,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ol,dl,dd{margin:0;font-weight:500}
 button,input{font:inherit;color:inherit}
-a{color:#cdb2ff}
-.in{max-width:1080px;margin:0 auto;padding:0 18px}
-.top{padding-top:14px;padding-bottom:14px;overflow:hidden}
-.top img{width:44px;height:44px;border-radius:10px;vertical-align:middle;margin-right:10px}
-.top b{font-size:20px;font-weight:500;vertical-align:middle}
-.top a{float:right;line-height:44px;text-decoration:none}
-h1{font-size:38px;font-size:clamp(36px,7.4vw,68px);line-height:1.04;letter-spacing:-.01em;max-width:14em;text-wrap:balance;margin-top:22px}
-.lead{color:#c9bfdf;font-size:19px;max-width:34em;margin-top:14px}
-.go{margin-top:22px}
-.go a,.go button{display:inline-block;min-height:54px;padding:13px 24px;border-radius:14px;font-size:19px;line-height:28px;margin:0 10px 10px 0;text-decoration:none;cursor:pointer}
-.go a{background:#ffb14a;color:#24160a;border:0}
-.go button{background:#2b1f4a;color:#f4effd;border:1px solid #5b4590}
-.numbers{margin:18px 0 0;padding:0;overflow:hidden}
-.numbers div{float:left;width:50%;min-height:92px;padding-right:10px}
-@media(min-width:700px){.numbers div{width:25%}}
-.numbers dt{color:#c9bfdf;font-size:15px;line-height:1.3}
-.numbers dd{margin:0;font-size:40px;font-size:clamp(34px,7vw,56px);line-height:1.1;color:#ffb14a;font-variant-numeric:tabular-nums}
-.car{position:relative;position:sticky;top:0;z-index:3;margin-top:24px;background:#150f26;padding:8px 6px 10px}
-.glass{position:relative;max-width:960px;max-width:min(960px,max(340px,88vh));margin:0 auto;border:7px solid #07050d;border-radius:20px;background:#07050d;box-shadow:0 0 0 1px #4a3a75,0 18px 50px #7a4dff40;overflow:hidden}
+a{color:#8fa2ff;text-decoration:none}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.aura{position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:1000px;height:600px;max-width:150vw;background:radial-gradient(55% 55% at 50% 40%,#3d5aff2e,#3d5aff00 70%);pointer-events:none;z-index:0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:#0a0a0ccc;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff10}
+.nav .in{display:flex;align-items:center;gap:12px;height:62px}
+.nav img{width:34px;height:34px;border-radius:9px}
+.nav b{font-size:19px;font-weight:600;letter-spacing:-.01em;flex:1}
+.nav .mini{display:inline-block;padding:9px 18px;border-radius:10px;background:#3d5afe;color:#fff;font-weight:600;font-size:15px}
+.nav .mini:hover{background:#4d68ff}
+
+/* hero */
+.hero{position:relative;z-index:1;padding:48px 0 8px}
+.eyebrow{display:inline-block;color:#aab4ff;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:7px 14px;border:1px solid #ffffff17;border-radius:999px;background:#ffffff08;margin-bottom:24px}
+h1{font-size:clamp(40px,8vw,76px);line-height:1.01;letter-spacing:-.03em;font-weight:600;max-width:15ch;text-wrap:balance}
+.grad{background:linear-gradient(100deg,#aeb9ff,#3d5afe);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7f90ff}
+.lead{color:#b4b4bf;font-size:20px;line-height:1.5;max-width:40ch;margin-top:20px}
+.go{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.go a,.go button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:13px;font-size:18px;font-weight:600;cursor:pointer;border:0;transition:transform .12s ease,box-shadow .12s ease,background .12s}
+.go a{background:#3d5afe;color:#fff;box-shadow:0 12px 30px #3d5afe40}
+.go a:hover{transform:translateY(-2px);background:#4d68ff;box-shadow:0 16px 36px #3d5afe59}
+.go button{background:#17171b;color:#f3f3f6;border:1px solid #ffffff1c}
+.go button:hover{transform:translateY(-2px);border-color:#ffffff38;background:#1c1c22}
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:24px;list-style:none;padding:0}
+.chips li{color:#aeaeba;font-size:14.5px;padding:7px 14px;border:1px solid #ffffff12;border-radius:999px;background:#ffffff06}
+.chips b{color:#f3f3f6;font-weight:600}
+
+/* live screen */
+.car{position:relative;position:sticky;top:62px;z-index:3;margin-top:36px;padding:10px 6px 12px;background:linear-gradient(180deg,#0a0a0c00,#0a0a0c 42px)}
+.glass{position:relative;max-width:min(1000px,max(340px,84vh));margin:0 auto;border:8px solid #050507;border-radius:24px;background:#050507;box-shadow:0 0 0 1px #ffffff12,0 30px 80px #3d5afe2b,0 12px 34px #000a;overflow:hidden}
 .glass canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
-#toast{max-width:960px;min-height:48px;margin:8px auto 0;padding:0 18px;text-align:center;color:#ffd9a6;line-height:24px;display:flex;align-items:center;justify-content:center}
+#toast{max-width:1000px;min-height:46px;margin:12px auto 0;padding:0 18px;text-align:center;color:#9fb0ff;line-height:1.4;display:flex;align-items:center;justify-content:center;font-size:15.5px}
 #toast[hidden]{display:flex;visibility:hidden}
-h2{font-size:28px;line-height:1.15;margin:34px 0 6px}
-h3{font-size:18px;margin:20px 0 10px}h3:first-child{margin-top:0}
-.dim{color:#c9bfdf}
-.shows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:16px}
-.shows button{display:block;width:100%;text-align:left;padding:14px 16px 14px 52px;border:1px solid #3a2c5f;border-radius:14px;background:#1f1637;cursor:pointer;position:relative}
-.shows button:before{content:"";position:absolute;left:20px;top:21px;border:8px solid transparent;border-left:13px solid #ffb14a;border-right:0}
-.shows span{display:block;color:#c9bfdf;font-size:15px;line-height:1.35;margin-top:2px}
-.shows button[aria-pressed=true]{border-color:#ffb14a;background:#33245a}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 4px}
-.tabs button{flex:none;min-height:46px;padding:8px 18px;border:0;border-bottom:3px solid transparent;background:none;color:#c9bfdf;cursor:pointer}
-.tabs button[aria-selected=true]{color:#fff;border-color:#b48cff}
-.panel{display:none;padding:20px 0 6px;border-top:1px solid #3a2c5f;margin-top:-5px}
+
+/* section rhythm */
+.kicker{display:block;color:#7f90ff;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:54px 0 10px}
+h2{font-size:clamp(26px,4.4vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+h2.tight{margin-top:40px}
+h3{font-size:18px;font-weight:600;margin:22px 0 10px}h3:first-child{margin-top:0}
+.dim{color:#b4b4bf}
+.sub{color:#b4b4bf;font-size:17px;max-width:46ch}
+
+/* feature cards */
+.shows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:20px}
+.shows button{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:18px;border:1px solid #ffffff12;border-radius:16px;background:#121216;cursor:pointer;font-weight:600;transition:border-color .12s,background .12s,transform .12s}
+.shows button:hover{transform:translateY(-2px);border-color:#ffffff24;background:#17171c}
+.shows button:before{content:"";flex:none;width:34px;height:34px;border-radius:10px;background:#3d5afe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='white'/%3E%3C/svg%3E") center/18px no-repeat;margin-top:1px}
+.shows span{display:block;color:#9a9aa6;font-size:15px;line-height:1.4;font-weight:400;margin-top:3px}
+.shows button[aria-pressed=true]{border-color:#3d5afe;background:#15192e;box-shadow:0 0 0 1px #3d5afe66}
+
+/* try-it tabs */
+.tabs{display:inline-flex;gap:4px;overflow-x:auto;max-width:100%;margin:22px 0 0;padding:5px;background:#121216;border:1px solid #ffffff12;border-radius:14px;scrollbar-width:none;vertical-align:top}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:42px;padding:8px 17px;border:0;border-radius:10px;background:none;color:#9a9aa6;cursor:pointer;font-weight:600;white-space:nowrap;transition:color .12s,background .12s}
+.tabs button:hover{color:#d9d9e2}
+.tabs button[aria-selected=true]{color:#fff;background:#26262e;box-shadow:0 1px 2px #0007}
+.panel{display:none;padding:22px;border:1px solid #ffffff12;border-radius:18px;background:#101014;margin-top:12px}
 .panel.on,.all .panel{display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row+.row{margin-top:10px}
-.row button{min-height:46px;padding:8px 15px;border:0;border-radius:11px;background:#2b1f4a;cursor:pointer}
-.row button[aria-pressed=true]{background:#b48cff;color:#1a0f33}
-input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:#b48cff}
-label{display:block;color:#c9bfdf}label+input+label{margin-top:8px}label b{color:#fff;font-weight:500}
-.drive{display:flex;gap:16px;align-items:center;margin-bottom:12px}.drive div:last-child{flex:1}
-.limit{flex:none;width:78px;height:78px;border-radius:50%;border:10px solid #e23b32;background:#fff;color:#111;display:grid;place-items:center;font-size:27px;line-height:1}
-.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.pics button{padding:5px 5px 8px;text-align:center}.pics img{display:block;width:100%;border-radius:8px;margin-bottom:6px}
-.note{color:#c9bfdf;font-size:15px;margin-top:10px}
-.steps{list-style:none;padding:0;margin-top:18px;counter-reset:n}
-.steps li{position:relative;padding:0 0 22px 62px;counter-increment:n}
-.steps li:before{content:counter(n);position:absolute;left:0;top:-3px;width:42px;height:42px;border-radius:50%;background:#ffb14a;color:#24160a;text-align:center;line-height:42px;font-size:20px}
-.steps li:after{content:"";position:absolute;left:19px;top:46px;bottom:9px;border-left:4px dashed #5b4590}
+.row button{min-height:46px;padding:9px 16px;border:1px solid #ffffff12;border-radius:11px;background:#1b1b21;cursor:pointer;font-weight:500;transition:background .1s,border-color .1s}
+.row button:hover{background:#22222a}
+.row button[aria-pressed=true]{background:#3d5afe;color:#fff;border-color:#3d5afe}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:#3d5afe}
+label{display:block;color:#b4b4bf}label+input+label{margin-top:8px}label b{color:#fff;font-weight:600}
+.drive{display:flex;gap:16px;align-items:center;margin-bottom:14px}.drive div:last-child{flex:1}
+.limit{flex:none;width:76px;height:76px;border-radius:50%;border:9px solid #e23b32;background:#fff;color:#111;display:grid;place-items:center;font-size:26px;line-height:1;font-weight:600}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}.pics button{padding:6px 6px 9px;text-align:center;border-radius:12px}.pics img{display:block;width:100%;border-radius:9px;margin-bottom:6px}
+.note{color:#9a9aa6;font-size:15px;line-height:1.5;margin-top:12px;max-width:62ch}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0;padding:0;list-style:none}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:22px 20px;border:1px solid #ffffff10;border-radius:18px;background:#121216}
+.stats dd{margin:0;font-size:clamp(34px,6vw,46px);line-height:1;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.stats dt{color:#9a9aa6;font-size:15px;line-height:1.35;margin-top:8px}
+
+/* install steps */
+.steps{list-style:none;padding:0;margin:22px 0 0;counter-reset:n;display:grid;gap:4px}
+.steps li{position:relative;padding:0 0 26px 64px;counter-increment:n}
+.steps li:before{content:counter(n);position:absolute;left:0;top:-4px;width:44px;height:44px;border-radius:13px;background:#3d5afe;color:#fff;text-align:center;line-height:44px;font-size:20px;font-weight:600}
+.steps li:after{content:"";position:absolute;left:21px;top:48px;bottom:8px;border-left:2px dashed #ffffff20}
 .steps li:last-child:after{display:none}
-.steps b{display:block;font-weight:500;font-size:19px}.steps span{color:#c9bfdf}
-.address{display:inline-block;background:#07050d;border:1px solid #4a3a75;border-radius:10px;padding:4px 12px;margin-top:6px;color:#fff;overflow-wrap:anywhere}
-details{border-top:1px solid #3a2c5f;padding:14px 0}details p{color:#c9bfdf;margin-top:8px;max-width:42em}
-summary{cursor:pointer;font-size:19px}
-footer{color:#c9bfdf;font-size:15px;padding-top:26px;padding-bottom:50px}footer p{margin-top:8px;max-width:44em}
+.steps b{display:block;font-weight:600;font-size:19px;margin-bottom:3px}.steps span{color:#9a9aa6}
+.address{display:inline-block;background:#050507;border:1px solid #ffffff1c;border-radius:10px;padding:5px 13px;margin-top:7px;color:#fff;font-size:15px;overflow-wrap:anywhere}
+
+/* faq */
+details{border:1px solid #ffffff10;border-radius:14px;background:#101014;padding:0;margin-top:10px;overflow:hidden}
+details[open]{border-color:#ffffff22}
+summary{cursor:pointer;font-size:18px;font-weight:600;padding:17px 20px;list-style:none;position:relative;padding-right:52px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;color:#7f90ff;font-weight:400}
+details[open] summary:after{content:"2"}
+details p{color:#9a9aa6;margin:0;padding:0 20px 18px;max-width:64ch;line-height:1.55}
+
+footer{color:#85858f;font-size:15px;padding:40px 0 60px;border-top:1px solid #ffffff0d;margin-top:56px}footer p{margin-top:10px;max-width:60ch}footer a{color:#8fa2ff}
+
 .still{display:none}
-.old .car,.old .needs{display:none}.old .still{display:block;width:100%;max-width:640px;border-radius:14px;margin-top:20px}
-:focus-visible{outline:3px solid #ffb14a;outline-offset:2px}
-@media(min-width:820px){.tabs{margin-left:0;margin-right:0;padding-left:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px}.two h2{margin-top:34px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* White by day: follows the setting of the phone or computer. Old browsers do not know this and stay dark. */
+.old .nav,.old .car,.old .needs,.old .aura{display:none}
+.old .still{display:block;width:100%;max-width:560px;border-radius:18px;margin-top:24px;border:1px solid #ffffff14}
+:focus-visible{outline:3px solid #3d5afe;outline-offset:2px;border-radius:6px}
+@media(min-width:860px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:start}.two .kicker{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go a:hover,.go button:hover,.shows button:hover{transform:none}}
+
+/* White by day: follows the phone or computer. Very old browsers do not know this and stay dark. */
 @media(prefers-color-scheme:light){
-html,body,.car{background:#fbfafd}body{color:#1b1430}
-a{color:#5b2fc0}
-.lead,.dim,.numbers dt,.shows span,.note,.steps span,details p,footer,label{color:#5a5170}
-.go a{background:#5b2fc0;color:#fff}.go button{background:#fff;color:#1b1430;border-color:#c9bfe2}
-.numbers dd{color:#5b2fc0}
-.glass{box-shadow:0 0 0 1px #d9d2ea,0 18px 44px #5b2fc02e}
-#toast{color:#8a4b00}
-.shows button{background:#fff;border-color:#ddd5ee}.shows button:before{border-left-color:#5b2fc0}.shows button[aria-pressed=true]{border-color:#5b2fc0;background:#f0eafc}
-.tabs button{color:#5a5170}.tabs button[aria-selected=true]{color:#1b1430;border-color:#5b2fc0}
-.panel,details{border-color:#ddd5ee}
-.row button{background:#ece6f8;color:#1b1430}.row button[aria-pressed=true]{background:#5b2fc0;color:#fff}
-label b{color:#1b1430}
-.steps li:before{background:#5b2fc0;color:#fff}.steps li:after{border-left-color:#cfc3ea}
-.address{background:#fff;border-color:#cfc3ea;color:#1b1430}
-:focus-visible{outline-color:#5b2fc0}
+html,body,.car{background:#fbfbfd}body{color:#121217}
+a,footer a{color:#2f49e0}
+.aura{background:radial-gradient(55% 55% at 50% 40%,#3d5afe1c,#3d5afe00 70%)}
+.nav{background:#fbfbfdcc;border-bottom-color:#00000010}
+.nav .mini{background:#3148e6;color:#fff}.nav .mini:hover{background:#2f49e0}
+.eyebrow{color:#3148e6;border-color:#00000012;background:#3d5afe0a}
+.grad{background:linear-gradient(100deg,#3148e6,#6d83ff);-webkit-background-clip:text;background-clip:text;color:#3148e6}
+.lead,.dim,.sub,.stats dt,.shows span,.note,.steps span,details p,footer,label{color:#5a5a68}
+.go a{background:#3148e6;color:#fff;box-shadow:0 12px 30px #3148e633}.go a:hover{background:#2f49e0}
+.go button{background:#fff;color:#121217;border-color:#e4e4ee}
+.chips li{border-color:#00000010;background:#00000004}.chips b{color:#121217}
+.glass{box-shadow:0 0 0 1px #e6e6ef,0 30px 70px #3148e622}
+#toast{color:#2f49e0}
+.kicker{color:#3148e6}
+.shows button{background:#fff;border-color:#ececf4}.shows button:hover{background:#f7f8ff;border-color:#d6daf5}.shows button[aria-pressed=true]{background:#eef1ff;border-color:#3148e6;box-shadow:0 0 0 1px #3148e63a}
+.tabs{background:#f1f1f6;border-color:#e6e6ef}.tabs button{color:#5a5a68}.tabs button:hover{color:#121217}.tabs button[aria-selected=true]{color:#121217;background:#fff;box-shadow:0 1px 3px #0000001c}
+.panel{background:#fff;border-color:#ececf4}
+.row button{background:#eef0f8;color:#121217;border-color:#e4e4ee}.row button:hover{background:#e6e8f3}.row button[aria-pressed=true]{background:#3148e6;color:#fff;border-color:#3148e6}
+label b{color:#121217}
+.stats div{background:#fff;border-color:#ececf4}.stats dd{color:#121217}
+.steps b{color:#121217}.steps li:after{border-left-color:#d8d8e6}
+.address{background:#fff;border-color:#d8d8e6;color:#121217}
+.pics img{box-shadow:0 0 0 1px #0000000a}
+details{background:#fff;border-color:#ececf4}details[open]{border-color:#d6daf5}summary:after{color:#3148e6}
+footer{border-top-color:#00000010}
+.old .still{border-color:#e6e6ef}
+:focus-visible{outline-color:#3148e6}
 }
 </style>
 </head>
 <body>
-<div class="in top"><img src="try/icon.png" alt=""><b>Speed Chime</b><a href="#install">Install</a></div>
-<div class="in">
-<h1>Your old car screen can look this good</h1>
-<p class="lead">A free home screen with speed alerts for old Android car screens. Made in Pakistan, for Pakistani roads.</p>
-<div class="go"><a id="download" href="SpeedChime-18.8.apk">Download 18.8 (6.5 MB)</a><button type="button" id="tour" class="needs">Take a test drive</button></div>
-<p class="dim">Free now, with every feature. No ads, no account. Android 4.0 to 13.</p>
+<header class="nav"><div class="in"><img src="try/icon.png" alt=""><b>Speed Chime</b><a class="mini" href="#install">Install</a></div></header>
+<div class="aura"></div>
+<section class="in hero">
+<span class="eyebrow">Free launcher for old car screens</span>
+<h1>Your old car screen can <span class="grad">look this good</span></h1>
+<p class="lead">A beautiful home screen with speed-camera and over-speed alerts, built for old Android head units. Made in Pakistan, for Pakistani roads.</p>
+<div class="go"><a id="download" href="SpeedChime-18.8.apk">Download 18.8 &middot; 6.5 MB</a><button type="button" id="tour" class="needs">Take a test drive</button></div>
+<ul class="chips">
+<li><b>Free</b>, forever</li><li>No ads, <b>no account</b></li><li>Works <b>offline</b></li><li>Android <b>4.0 to 13</b></li>
+</ul>
 <img class="still" src="screen.jpg" alt="The Speed Chime home screen">
-</div>
+</section>
 <div id="play">
 <div class="car"><div class="glass"><canvas id="screen" width="1280" height="690" role="img" aria-label="The car home screen, live"></canvas></div><div id="toast" role="status">This screen is live. Tap it, or tap Take a test drive.</div></div>
 <div class="in needs">
+<span class="kicker">Live demo</span>
 <h2>See a feature</h2>
-<p class="dim">Tap one and watch the screen above. Turn your sound on.</p>
+<p class="sub">Tap one and watch the screen above. Turn your sound on.</p>
 <div class="shows" id="shows"></div>
-<h2>Try everything yourself</h2>
+<span class="kicker">Playground</span>
+<h2 class="tight">Try everything yourself</h2>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="panel" data-tab="Drive">
 <div class="drive"><div class="limit" id="shown">0</div><div><label for="speed">Speed in km/h</label><input id="speed" type="range" min="0" max="240" value="0"></div></div>
@@ -134,11 +198,13 @@ label b{color:#1b1430}
 </div>
 </div>
 <div class="in" id="numbers">
+<span class="kicker">The numbers</span>
 <h2>Speed Chime so far</h2>
-<dl class="numbers"><div><dd>100K+</dd><dt>views on Instagram</dt></div><div><dd id="nDownloads">...</dd><dt>downloads</dt></div><div><dd id="nInstalls">...</dd><dt>cars with the app</dt></div><div><dd id="nWeek">...</dd><dt>in use this week</dt></div></dl>
+<dl class="stats"><div><dd>100K+</dd><dt>views on Instagram</dt></div><div><dd id="nDownloads">...</dd><dt>downloads</dt></div><div><dd id="nInstalls">...</dd><dt>cars with the app</dt></div><div><dd id="nWeek">...</dd><dt>in use this week</dt></div></dl>
 <p class="note" id="counted">Live numbers, counted since 29 December 2026. A car counts after it updates to version 17.8 and has been on Wi-Fi.</p>
 </div>
 <div class="in" id="install">
+<span class="kicker">Setup</span>
 <h2>Install it in your car</h2>
 <ol class="steps">
 <li><b>Connect the car screen to Wi-Fi</b><span>Your phone's hotspot is enough.</span></li>
@@ -148,7 +214,8 @@ label b{color:#1b1430}
 <li><b>Set it as the home screen</b><span>In Speed Chime tap Settings, Set as home, then choose Speed Chime and Always.</span></li>
 <li><b>Download the map</b><span>Settings, Map and weather. Once, on Wi-Fi. U-turns, signals and speed limits need it.</span></li>
 </ol>
-<h2>Questions</h2>
+<span class="kicker">FAQ</span>
+<h2 class="tight">Questions</h2>
 <details><summary>Will it work in my car?</summary><p>It needs Android 4.0 to 13 and GPS. Android 14 and newer do not allow it. It is tested in one car so far, a 2019 Corolla on Android 4.2.2. Speed, map, themes and prayer times do not depend on the car. Doors, lights and fuel show only when your car screen reports them, usually through a CAN box. If they do not come by themselves, teach them in Settings: tap Learn and follow the sounds.</p></details>
 <details><summary>It finds no GPS</summary><p>Under a roof that is normal. In the open, tap the GPS message on the home screen: it shows what the screen hears and can restart GPS. If Google Maps finds nothing either, check the GPS antenna behind the screen.</p></details>
 <details><summary>It says "App not installed"</summary><p>Delete the old file and download it again here: versions before 17.3 do not install on every newer screen. If Google Play Protect says the app was made for an older Android, that is true. Tap More details, then Install anyway, if you trust the app.</p></details>
