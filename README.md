@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 19.6](https://hassandevtips.github.io/speed-chime/SpeedChime-19.6.apk) (6.9 MB, free, no ads, no account)
+### [⬇ Download version 19.7](https://hassandevtips.github.io/speed-chime/SpeedChime-19.7.apk) (6.9 MB, free, no ads, no account)
 
 ### [▶ Try it in your browser](https://hassandevtips.github.io/speed-chime/)
 
