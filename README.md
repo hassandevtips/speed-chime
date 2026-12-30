@@ -2,9 +2,9 @@
 
 # Speed Chime
 
-**A free car home screen and speed alert app for Pakistan, made for old Android car screens (Android 4.0 to 13).**
+**A free car home screen and speed alert app for Pakistan, made for old Android car screens (Android 4.0 to 14).**
 
-### [⬇ Download version 19.2](https://hassandevtips.github.io/speed-chime/SpeedChime-19.2.apk) (6.9 MB, free, no ads, no account)
+### [⬇ Download version 19.4](https://hassandevtips.github.io/speed-chime/SpeedChime-19.4.apk) (6.9 MB, free, no ads, no account)
 
 ### [▶ Try it in your browser](https://hassandevtips.github.io/speed-chime/)
 
@@ -36,7 +36,7 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 **Home screen**
 - A real 3D car in nine colours, or one of twelve other shapes, on a moving road with real bends. Trees and street lamps appear only where the map has them
-- **42 themes**: fourteen kinds, each for day, dusk and night, also changing by itself:
+- **45 themes**: fifteen kinds, each for day, dusk and night, also changing by itself:
   - Calm, with your car from above: its doors, lights and boot while parked, and the road with the next U-turn or signal while driving
   - Dots, with a ring of dots for the speed, the road on one side and the song on the other
   - Glow, a dark road lit red along its edges, with a large speed
@@ -77,7 +77,7 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 ## Questions
 
-**Will it work in my car?** It needs Android 4.0 to 13 and GPS. Android 14 and newer do not allow it. It was tested in a car with a RoadRover screen (ATC-AC822X, Android 4.2.2, 1 GB memory). On other screens the speed alerts, map and home screen should work too, but doors, lights and mileage may not come by themselves. You can teach the app some of them in Settings.
+**Will it work in my car?** It needs Android 4.0 to 14 and GPS. Android 14 and newer do not allow it. It was tested in a car with a RoadRover screen (ATC-AC822X, Android 4.2.2, 1 GB memory). On other screens the speed alerts, map and home screen should work too, but doors, lights and mileage may not come by themselves. You can teach the app some of them in Settings.
 
 **The speed differs from my dial.** Car dials show a few km/h more than the real speed. You can add a margin in Settings.
 
