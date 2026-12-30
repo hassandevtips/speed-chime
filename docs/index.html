@@ -262,7 +262,7 @@ footer{border-top-color:#00000010}
 </div>
 <section class="below">
 <section class="card viewer" id="demo">
-<div class="vhead"><span class="kick" style="margin:0;flex:1">Live demo &middot; tap the screen</span></div>
+<div class="vhead"><span class="kick" style="margin:0;flex:1">Live demo &middot; tap the screen</span><div class="row needs" style="margin:0"><button type="button" id="auto" aria-pressed="false">Auto switch themes: off</button></div></div>
 <div id="play">
 <div class="car"><div class="glass"><canvas id="screen" width="1280" height="690" role="img" aria-label="The car home screen, live"></canvas></div><div id="toast" role="status">This screen is live. Tap it, or tap Take a test drive.</div></div>
 <div class="in needs">
@@ -596,8 +596,22 @@ document.documentElement.classList.remove("old"); // this browser understands th
     function toScreen() { const y = $("play").offsetTop; if (scrollY > y || scrollY < y - 260) scrollTo({ top: y, behavior: "smooth" }); }
     const tiles = [];
     function end() { show++; tiles.forEach(b => b.setAttribute("aria-pressed", false)); $("tour").textContent = "Take a test drive"; }
+    // --- the car screen shows one style after the other; after the last one the time of day changes too
+    let autoTimer = 0;
+    function auto(on) {
+      clearInterval(autoTimer); autoTimer = on ? setInterval(() => { if (!document.hidden) nextTheme(); }, 5000) : 0;
+      $("auto").textContent = "Auto switch themes: " + (on ? "on" : "off"); $("auto").setAttribute("aria-pressed", on);
+    }
+    function nextTheme() {
+      if (state.family === FAMILIES.length - 1) state.time = (state.time + 1) % TIMES.length;
+      setFamily((state.family + 1) % FAMILIES.length); drawTimes();
+      tellUser(FAMILIES[state.family] + ", " + TIMES[state.time].toLowerCase());
+    }
+    $("auto").onclick = () => { const on = !autoTimer; auto(on); if (on) { state.widgets = false; nextTheme(); } else tellUser("Stopped at " + FAMILIES[state.family] + "."); };
+    for (const id of ["families", "times"]) $(id).addEventListener("click", e => { if (e.isTrusted && e.target.closest("button")) auto(false); }); // chosen by hand: it stays
+
     function run(steps, button) {
-      end(); clean(); wake(); toScreen(); const mine = show; if (button) button.setAttribute("aria-pressed", true); else $("tour").textContent = "Stop the test drive";
+      end(); auto(false); clean(); wake(); toScreen(); const mine = show; if (button) button.setAttribute("aria-pressed", true); else $("tour").textContent = "Stop the test drive";
       for (const [at, act, words] of steps) setTimeout(() => { if (mine !== show) return; act(); if (words) { tellUser(words); clearTimeout(userTimer); } }, at);
       setTimeout(() => { if (mine === show) { end(); userTimer = setTimeout(() => $("toast").hidden = true, 1500); } }, steps[steps.length - 1][0] + 3500);
     }
