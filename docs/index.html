@@ -247,7 +247,7 @@ var look = (function () {
 <header class="bar">
 <div class="brand"><img src="try/icon.png" alt=""><b>Speed Chime</b></div>
 <nav><a href="#demo">Live demo</a><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
-<div class="ctrl"><button type="button" class="look" id="look"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span></button><a class="dl" href="#get">Download</a></div>
+<div class="ctrl"><button type="button" class="look" id="look"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span></button><a class="dl" href="SpeedChime-19.7.apk">Download</a></div>
 </header>
 <script>
 (function () {
@@ -273,7 +273,7 @@ var look = (function () {
 <a href="https://github.com/hassandevtips/speed-chime"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1-.3-3.4 1.3a11.5 11.5 0 00-6 0C6.3 3.1 5.3 3.4 5.3 3.4a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
 </nav>
 <div class="card statcard"><div><b id="sideDl">...</b><span>downloads so far</span></div></div>
-<a class="card getfree" href="#get"><b>Get it free</b><p>No ads, no account. Android 4.0 to 14.</p><span class="go">Download 19.7</span></a>
+<a class="card getfree" href="SpeedChime-19.7.apk"><b>Get it free</b><p>No ads, no account. Android 4.0 to 14.</p><span class="go">Download 19.7</span></a>
 </aside>
 <main class="main">
 <div class="head">
@@ -281,7 +281,7 @@ var look = (function () {
 <p class="fits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.500L19 7.500"/></svg><b>Works on Android 4.0 up to Android 14</b></p>
 <h1>Your old car screen can <span class="grad">look this good</span></h1>
 <p>A beautiful home screen with speed-camera and over-speed alerts, built for old Android head units. Made in Pakistan, for Pakistani roads.</p>
-<div class="acts"><a class="primary" href="#get">Download 19.7</a><button type="button" id="tour" class="ghost needs">Take a test drive</button></div>
+<div class="acts"><a class="primary" href="SpeedChime-19.7.apk">Download 19.7</a><button type="button" id="tour" class="ghost needs">Take a test drive</button></div>
 <img class="still" src="screen.jpg" alt="The Speed Chime home screen">
 </div>
 <dl class="tiles" id="numbers">
@@ -370,7 +370,8 @@ var look = (function () {
     x.open("GET", counter + what + name + key); x.send();
   }
   function show(id) { return function (n) { var t = String(n).replace(/\B(?=(\d{3})+$)/g, ","), e = document.getElementById(id); if (e) e.innerHTML = t; if (id === "nDownloads") { var side = document.getElementById("sideDl"); if (side) side.innerHTML = t; } }; }
-  document.getElementById("download").onclick = function () { ask("hit", "downloads", show("nDownloads")); };
+  var links = document.getElementsByTagName("a"), i; // every button that downloads the app counts
+  for (i = 0; i < links.length; i++) if (/\.apk$/.test(links[i].href)) links[i].onclick = function () { ask("hit", "downloads", show("nDownloads")); };
   ask("get", "downloads", show("nDownloads"));
   ask("get", "installs", show("nInstalls"));
   // A new week begins at zero, so the last full week counts until this one is ahead.
