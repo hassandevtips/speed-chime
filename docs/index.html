@@ -123,9 +123,9 @@ label b{color:#1b1430}
 <h3>Fuel</h3><label for="fuel">Fuel for <b id="fuelOut"></b></label><input id="fuel" type="range" min="0" max="600" step="10" value="400"></div>
 <div class="panel" data-tab="Themes"><div class="row" id="times"></div><div class="row pics" id="families"></div><h3>Screen</h3><div class="row" id="screens"></div></div>
 <div class="panel" data-tab="Voice"><div class="row"><button type="button" id="mute" aria-pressed="false">Mute all alerts</button></div><div class="row" id="languages"></div><div class="row" id="phrases"></div>
-<h3>Headlight reminder</h3><div class="row"><button type="button" id="nightDrive">Night drive, lights off</button><button type="button" id="dayDrive">Morning drive, lights on</button></div><p class="note" id="lightsNote" role="status">At 10 km/h you hear the reminder.</p></div>
+<h3>Headlight reminder</h3><div class="row"><button type="button" id="nightDrive">Night drive, lights off</button><button type="button" id="dayDrive">Morning drive, lights on</button></div><p class="note" id="lightsNote" role="status">At 10 km/h you hear the reminder. By day it also comes when you only switch on Headlights below, after 5 seconds.</p></div>
 <div class="panel" data-tab="Doors and lights"><div class="row" id="signals"></div>
-<h3>Light on the ground</h3><div class="row" id="grounds"></div><p class="note">Open a door to see it. In the app you can choose your own logo picture. It turns white on dark themes and black on light ones.</p>
+<h3>Light on the ground</h3><div class="row" id="grounds"></div><p class="note">Open a door to see it. In the app you can choose your own logo picture, one for each make of car. It turns white on dark themes and black on light ones.</p>
 <h3>Door sound</h3><label for="volume">Volume <b id="volumeOut"></b></label><input id="volume" type="range" min="0" max="100" value="60">
 <label for="wait">First beep after <b id="waitOut"></b></label><input id="wait" type="range" min="0" max="60" step="2" value="0">
 <label for="every">Then beep every <b id="everyOut"></b></label><input id="every" type="range" min="2" max="60" step="2" value="4"></div>
@@ -268,7 +268,7 @@ document.documentElement.classList.remove("old"); // this browser understands th
     if (level > alerted && say("voice", level === 1 ? "chime_1" : "chime_2", .7, 5)) { alerted = level; busyUntil = now + 7000; }
     if (level < alerted) alerted = level;
     if (dark !== null && car.lightsDue$_boolean_boolean(dark, lit.has(4))) { lightsPending = "lights"; car.notice$_String("Turn on your headlights"); $("lightsNote").textContent = `${++times > 1 ? "Second and last reminder. " : "First reminder. With the lights still off it comes once more after 15 seconds, then stays quiet. "}Now switch on Headlights below.`; }
-    if (dark !== null && car.lightsOffDue$_boolean_boolean(dark, lit.has(4)) && state.weather < 2) { lightsPending = "off"; car.notice$_String("Turn off your headlights"); $("lightsNote").textContent = `${++times > 1 ? "Second and last reminder. " : "First reminder. With the lights still on it comes once more after 15 seconds, then stays quiet. "}Now switch off Headlights below.`; }
+    if (car.lightsOffDue$_boolean_boolean(dark !== null ? dark : state.time !== 2 || state.weather === 2 || state.weather > 3, lit.has(4))) { lightsPending = "off"; car.notice$_String("Turn off your headlights"); $("lightsNote").textContent = `${++times > 1 ? "Second and last reminder. " : "First reminder. With the lights still on it comes once more after 15 seconds, then stays quiet. "}Now switch off Headlights below.`; }
     if (lightsPending && now >= busyUntil && say(lightsPending, "chime_1", .7, 1)) { lightsPending = null; busyUntil = now + 4000; }
     if (!state.open.size) { doorOpened = doorBeeped = 0; return; }
     doorOpened ||= now;
