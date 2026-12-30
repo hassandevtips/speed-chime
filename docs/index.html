@@ -224,6 +224,7 @@ var look = (function () {
 })();
 </script>
 <style>
+.pics button{position:relative}.new{position:absolute;top:10px;right:10px;padding:2px 9px;border-radius:99px;background:#2f9e62;color:#fff;font-size:13px;font-weight:600;line-height:1.5}
 .head .fits{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;padding:7px 14px 7px 10px;border:1px solid #2f9e6266;border-radius:99px;background:#2f9e621f;color:inherit;font-size:15px;line-height:1.3}
 .fits svg{width:18px;height:18px;flex:none;fill:none;stroke:#2fa866;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .head .kicker{display:block}
@@ -383,11 +384,12 @@ var look = (function () {
 document.documentElement.classList.remove("old"); // this browser understands the preview; others see only Download and the steps
 {
   const $ = id => document.getElementById(id), screen = $("screen"), W = screen.width, H = screen.height;
-  const FAMILIES = ["Classic", "Map", "Horizon", "Full info", "Neon", "Mountains", "Desert", "Royal", "Electric", "Pro", "Purple", "Calm", "Dots", "Glow", "Drive"], TIMES = ["Night", "Dusk", "Day"];
+  const NEWEST = "Drive", FAMILIES = ["Classic", "Map", "Horizon", "Full info", "Neon", "Mountains", "Desert", "Royal", "Electric", "Pro", "Purple", "Calm", "Dots", "Glow", "Drive"], TIMES = ["Night", "Dusk", "Day"];
   const SIGNALS = [[0, "Right front door", "Right front door is open"], [1, "Left front door", "Left front door is open"], [4, "Boot", "Boot is open"], [14, "Bonnet", "Bonnet is open"], [5, "Headlights"], [11, "High beam"], [12, "Fog lights"], [7, "Left indicator"], [8, "Right indicator"], [6, "Brake"]];
   SIGNALS[0][0] = 1; SIGNALS[1][0] = 0;
   const WEATHER = [["Clear", 0, 24, 24000, false], ["Clouds", 3, 17, 20000, false], ["Fog now", 45, 9, 150, false], ["Fog later", 2, 13, 20000, true], ["Rain", 63, 16, 9000, false], ["Storm", 95, 21, 8000, false], ["Snow", 73, -2, 3000, false]];
-  const state = { family: 10, time: window.look.light() ? 2 : 0, speed: 0, open: new Set(), weather: 3, widgets: false, muted: false, music: true, message: true, body: 0, color: 1 };
+  const state = { family: 11, // Calm
+     time: window.look.light() ? 2 : 0, speed: 0, open: new Set(), weather: 3, widgets: false, muted: false, music: true, message: true, body: 0, color: 1 };
   const PHRASES = [["voice", "Slow down"], ["break", "Take a break"], ["lights", "Lights on"], ["off", "Lights off"], ["check", "Check the lights"], ["fog", "Fog"], ["rain", "Rain soon"], ["camera", "Speed camera"], ["bend", "Sharp bend"], ["fuel", "Fuel low"], ["pump", "Fuel station"], ["door_fr", "Door open"], ["boot", "Boot open"], ["indicator", "Indicator on"], ["leaving", "Take your phone"], ["service", "Service due"], ["prayer", "Prayer time"], ["door_fl", ""], ["bonnet", ""]], LANGUAGES = ["en", "hi"];
   let language = 0, dark = null, lightsPending = null, times = 0;
   const lit = new Set(); // what the car reports as on
@@ -582,6 +584,7 @@ document.documentElement.classList.remove("old"); // this browser understands th
     const drawFamilies = buttons("families", FAMILIES, i => i === state.family, i => { state.family = i; look(); });
     [...$("families").children].forEach(b => { const p = new Image(); p.alt = ""; p.loading = "lazy"; p.width = 372; p.height = 200; p.style.height = "auto"; b.prepend(p); });
     const showPictures = () => [...$("families").children].forEach((b, i) => { b.firstChild.src = "try/themes/" + (i * 3 + state.time) + ".jpg"; });
+    const fresh = document.createElement("span"); fresh.className = "new"; fresh.textContent = "New"; $("families").children[FAMILIES.indexOf(NEWEST)].append(fresh);
     showPictures();
     const drawnTimes = buttons("times", TIMES, i => i === state.time, i => { state.time = i; look(); showPictures(); }), drawTimes = () => { drawnTimes(); showPictures(); };
     const on = lit;
