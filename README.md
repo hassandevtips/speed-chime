@@ -4,7 +4,7 @@
 
 **A free car home screen and speed alert app for Pakistan, made for old Android car screens (Android 4.0 to 13).**
 
-### [⬇ Download version 18.7](https://hassandevtips.github.io/speed-chime/SpeedChime-18.7.apk) (5.7 MB, free, no ads, no account)
+### [⬇ Download version 18.8](https://hassandevtips.github.io/speed-chime/SpeedChime-18.8.apk) (5.7 MB, free, no ads, no account)
 
 ### [▶ Try it in your browser](https://hassandevtips.github.io/speed-chime/)
 
@@ -51,7 +51,7 @@ The speed alerts, home screen, music page and prayer times also work in other co
 - **Car care:** enter when the oil, tyres, filters, battery and eight more were done last, and see the kilometres and days left, the expected day, the history and the cost. The fuel log takes small fills too, and adds an estimate by itself when the range jumps up
 - **Fuel gauge** from E to F with the litres left, from the kilometres left that the car reports, and the fuel average in km per litre on every theme
 - Above 40 km/h the road and the map rise to a bird view and show more of the way; when you slow down they glide back
-- Signs from the map with the metres left: traffic lights, U-turns, roundabouts, sharp bends, railway crossings, toll booths, speed bumps, speed cameras, zebra crossings, and fuel, hospitals, schools and mosques beside the road
+- Signs from the map with the metres left: traffic lights, U-turns, roundabouts, sharp bends, railway crossings, toll booths, speed bumps, speed cameras, zebra crossings, and fuel stations, mosques, restaurants, hospitals and schools beside the road
 - Widgets: speed, prayer times, Qibla, compass, trip, fuel, car care and more
 - Smooth driving: hard braking, starts and turns of each drive, and what its fuel cost
 - Bluetooth music page with song, singer, time and album picture
@@ -83,7 +83,7 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 **A speed limit or a lane is wrong.** This data comes from [OpenStreetMap](https://www.openstreetmap.org), where anyone can correct it. Hold the road on the home screen to set the lanes yourself.
 
-**What does it send?** There is no account, no advertising and no tracking of people. Your trips stay on the car screen. Once after installing, and once a week while you use it, the app adds one to a public counter at [Abacus](https://v2.jasoncameron.dev/abacus). After an update check on Wi-Fi it can also send the developer a random number, the app version, the Android version, the screen model and the car company you choose from a list, to count cars and versions. Never your name, number plate, place or trips. You can switch this off in Settings, Update and about. It goes online only for updates, for the weather (it asks [Open-Meteo](https://open-meteo.com) for your area, about 10 km exact), for lanes and limits (it asks OpenStreetMap for the area around you), for the album picture (it asks Apple with the names of the song and singer), and without the offline map also for map pictures and the name of the road you are on (it asks OpenStreetMap with your position).
+**What does it send?** There is no account, no advertising and no tracking of people. Your trips stay on the car screen. Once after installing, and once a week while you use it, the app adds one to a public counter at [Abacus](https://v2.jasoncameron.dev/abacus). After an update check on Wi-Fi it can also send the developer a random number, the app version, the Android version, the screen model, the car company you choose from a list and what went wrong in the app, to count cars and fix problems. Never your name, number plate, place or trips. You can switch this off in Settings, Update and about. It goes online only for updates, for the weather (it asks [Open-Meteo](https://open-meteo.com) for your area, about 10 km exact), for lanes and limits (it asks OpenStreetMap for the area around you), for the album picture (it asks Apple with the names of the song and singer), and without the offline map also for map pictures and the name of the road you are on (it asks OpenStreetMap with your position).
 
 **It says "App not installed", or does not install?** Get the newest version here: versions before 17.3 do not install on every new screen. Delete the old file and download it again. On Android 8 or newer, turn on **Allow from this source** for the browser or file manager you open it with. If Google Play Protect says the app was made for an older Android, that is true: tap **More details**, then **Install anyway**, if you trust the app.
 
