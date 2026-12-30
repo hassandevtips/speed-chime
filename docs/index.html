@@ -174,8 +174,9 @@ footer{color:#85858f;font-size:14px;padding:26px 4px 6px;margin-top:6px;border-t
 :focus-visible{outline:3px solid #3d5afe;outline-offset:2px;border-radius:6px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* White by day */
-@media(prefers-color-scheme:light){
+</style>
+<!-- White by day, or when chosen with the button -->
+<style id="light" media="(prefers-color-scheme: light)">
 html,body{background:#eceef3}body{color:#121217}
 a,footer a{color:#2f49e0}
 .app{background:#fff;border-color:#00000010;box-shadow:0 30px 90px #0000001f}
@@ -203,7 +204,30 @@ details{background:#fafafe;border-color:#ececf4}details[open]{border-color:#d6da
 footer{border-top-color:#00000010}
 .old .still{border-color:#e6e6ef}
 :focus-visible{outline-color:#3148e6}
-}
+.bar .look{border-color:#d4d4e0;color:#2c2c36}.bar .look:hover{background:#f4f4fb}
+.tiles dt,.appcard .top span{color:#5a5a68}
+</style>
+<script>
+/* The look of the page: as the device, until the visitor chooses. Runs before the page is drawn, also in old browsers. */
+var look = (function () {
+  var sheet = document.getElementById("light"), asDevice = sheet.media, chosen = null, scheme = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : { matches: false };
+  try { chosen = localStorage.getItem("look"); } catch (e) {}
+  function apply() {
+    sheet.media = chosen === "light" ? "all" : chosen === "dark" ? "not all" : asDevice;
+    document.documentElement.style.colorScheme = chosen || "dark light";
+    var bars = document.querySelectorAll("meta[name=theme-color]"), i;
+    for (i = 0; i < bars.length; i++) bars[i].content = chosen === "light" ? "#ffffff" : chosen === "dark" ? "#0b0b0d" : i ? "#ffffff" : "#0b0b0d";
+  }
+  apply();
+  return { light: function () { return chosen ? chosen === "light" : scheme.matches; },
+    choose: function (light) { chosen = light ? "light" : "dark"; try { localStorage.setItem("look", chosen); } catch (e) {} apply(); }, scheme: scheme };
+})();
+</script>
+<style>
+.look{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid #ffffff1f;border-radius:11px;background:none;color:#d6d6de;font:inherit;font-weight:500;cursor:pointer}
+.look:hover{background:#ffffff0d}
+.look svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.look span{display:none}.look{padding:0 12px}}
 
 .main .in{max-width:none;padding:0}
 
@@ -219,8 +243,21 @@ footer{border-top-color:#00000010}
 <header class="bar">
 <div class="brand"><img src="try/icon.png" alt=""><b>Speed Chime</b></div>
 <nav><a href="#demo">Live demo</a><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
-<div class="ctrl"><a class="dl" href="#get">Download</a></div>
+<div class="ctrl"><button type="button" class="look" id="look"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span></button><a class="dl" href="#get">Download</a></div>
 </header>
+<script>
+(function () {
+  var button = document.getElementById("look"), SUN = "M12 8a4 4 0 100 8 4 4 0 000-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5", MOON = "M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.500 10.5z";
+  function show() {
+    var light = look.light(), name = light ? "Dark mode" : "Light mode"; /* what a tap brings */
+    button.querySelector("path").setAttribute("d", light ? MOON : SUN); button.querySelector("span").textContent = name; button.setAttribute("aria-label", name);
+  }
+  function changed() { show(); if (look.changed) look.changed(); }
+  button.onclick = function () { look.choose(!look.light()); changed(); };
+  if (look.scheme.addEventListener) look.scheme.addEventListener("change", changed);
+  show();
+})();
+</script>
 <div class="shell">
 <aside class="side">
 <div class="card who"><img class="ic" src="try/icon.png" alt=""><b>Speed Chime</b><span>Free launcher for old Android car screens</span></div>
@@ -345,8 +382,7 @@ document.documentElement.classList.remove("old"); // this browser understands th
   const SIGNALS = [[0, "Right front door", "Right front door is open"], [1, "Left front door", "Left front door is open"], [4, "Boot", "Boot is open"], [14, "Bonnet", "Bonnet is open"], [5, "Headlights"], [11, "High beam"], [12, "Fog lights"], [7, "Left indicator"], [8, "Right indicator"], [6, "Brake"]];
   SIGNALS[0][0] = 1; SIGNALS[1][0] = 0;
   const WEATHER = [["Clear", 0, 24, 24000, false], ["Clouds", 3, 17, 20000, false], ["Fog now", 45, 9, 150, false], ["Fog later", 2, 13, 20000, true], ["Rain", 63, 16, 9000, false], ["Storm", 95, 21, 8000, false], ["Snow", 73, -2, 3000, false]];
-  const day = matchMedia("(prefers-color-scheme: light)"); // the car screen starts as bright as the page
-  const state = { family: 10, time: day.matches ? 2 : 0, speed: 0, open: new Set(), weather: 3, widgets: false, muted: false, music: true, message: true, body: 0, color: 1 };
+  const state = { family: 10, time: window.look.light() ? 2 : 0, speed: 0, open: new Set(), weather: 3, widgets: false, muted: false, music: true, message: true, body: 0, color: 1 };
   const PHRASES = [["voice", "Slow down"], ["break", "Take a break"], ["lights", "Lights on"], ["off", "Lights off"], ["check", "Check the lights"], ["fog", "Fog"], ["rain", "Rain soon"], ["camera", "Speed camera"], ["bend", "Sharp bend"], ["fuel", "Fuel low"], ["pump", "Fuel station"], ["door_fr", "Door open"], ["boot", "Boot open"], ["indicator", "Indicator on"], ["leaving", "Take your phone"], ["service", "Service due"], ["prayer", "Prayer time"], ["door_fl", ""], ["bonnet", ""]], LANGUAGES = ["en", "hi"];
   let language = 0, dark = null, lightsPending = null, times = 0;
   const lit = new Set(); // what the car reports as on
@@ -580,7 +616,7 @@ document.documentElement.classList.remove("old"); // this browser understands th
     $("mute").onclick = () => { wake(); muteAndTell(!state.muted); };
     const signal = (i, want) => { if (on.has(i) !== want) $("signals").children[i].click(); };
     const go = v => { state.speedReal = state.speed; target = v; }, tank = km => { $("fuel").value = km; fuel(); };
-    const clean = () => { mute(false); state.widgets = false; [...on].forEach(i => signal(i, false)); dark = null; tank(400); state.weather = 3; weather(); drawWeathers(); state.time = day.matches ? 2 : 0; setFamily(10); drawTimes(); };
+    const clean = () => { mute(false); state.widgets = false; [...on].forEach(i => signal(i, false)); dark = null; tank(400); state.weather = 3; weather(); drawWeathers(); state.time = window.look.light() ? 2 : 0; setFamily(10); drawTimes(); };
     const colour = () => { state.color = state.color % 8 + 1; car.car$_int_int(BODIES[state.body], state.color); };
     const SHOWS = [
       ["Speed alert", "A chime and a voice when you go too fast", [[0, () => go(92), "Speeding up. The alert comes above 80."], [7000, () => {}, "Chime first, then the voice says slow down."], [13000, () => go(40), "Back to a safe speed."]]],
@@ -622,7 +658,8 @@ document.documentElement.classList.remove("old"); // this browser understands th
     $("tour").onclick = () => { if ($("tour").textContent.startsWith("Stop")) { end(); go(0); tellUser("Stopped. The screen is yours."); } else run(TOUR, null); };
     document.addEventListener("pointerdown", e => { if (e.isTrusted && e.target.closest(".row, .glass, input")) end(); });
 
-    day.addEventListener && day.addEventListener("change", () => { state.time = day.matches ? 2 : 0; look(); drawTimes(); });
+    window.look.changed = () => { // the car screen is as bright as the page
+      state.time = window.look.light() ? 2 : 0; look(); drawTimes(); };
 
     // --- the controls, one group at a time
     const panels = [...document.querySelectorAll(".panel")], open = n => { panels.forEach((p, i) => p.classList.toggle("on", i === n)); [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-selected", i === n)); };
