@@ -4,7 +4,7 @@
 
 **A free car home screen and speed alert app for Pakistan, made for old Android car screens (Android 4.0 to 13).**
 
-### [⬇ Download version 19.1](https://hassandevtips.github.io/speed-chime/SpeedChime-19.1.apk) (6.8 MB, free, no ads, no account)
+### [⬇ Download version 19.2](https://hassandevtips.github.io/speed-chime/SpeedChime-19.2.apk) (6.9 MB, free, no ads, no account)
 
 ### [▶ Try it in your browser](https://hassandevtips.github.io/speed-chime/)
 
