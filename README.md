@@ -77,7 +77,7 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 ## Questions
 
-**Will it work in my car?** It needs Android 4.0 to 14 and GPS. Android 14 and newer do not allow it. It was tested in a car with a RoadRover screen (ATC-AC822X, Android 4.2.2, 1 GB memory). On other screens the speed alerts, map and home screen should work too, but doors, lights and mileage may not come by themselves. You can teach the app some of them in Settings.
+**Will it work in my car?** It needs Android 4.0 to 14 and GPS. Android 15 is not supported yet. It was tested in a car with a RoadRover screen (ATC-AC822X, Android 4.2.2, 1 GB memory). On other screens the speed alerts, map and home screen should work too, but doors, lights and mileage may not come by themselves. You can teach the app some of them in Settings.
 
 **The speed differs from my dial.** Car dials show a few km/h more than the real speed. You can add a margin in Settings.
 
