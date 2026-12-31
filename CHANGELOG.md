@@ -2,6 +2,26 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 20.6 (31 December 2026)
+Test version. Drivers who switched on **Get test versions first** get it now; everybody else after testing.
+
+**Added**
+- New theme **Aurora**, designed by Hassan Shahzad, for night, dusk and day. The apps are in a column on the left, with new line icons. A tall card shows the speed, limit, road and your car, with fuel, gear, safe driving and average below. Beside it are the live map with the next camera, pump or signal, the song, buttons for Bluetooth, Wi-Fi, phone and settings, and the next prayer and service
+- Settings, Doors, lights and indicators, **See what the car tells**: a live page with every source (car computer service, CAN box link, messages, screen settings), how much each one tells, and what changed last. Tap a value to teach it as a door or light
+- Listening to more car screens: Topway (TS7, TS10, TS18), and messages of Microntek, XyAuto, Hiworld boxes, NWD, HCN and QF. Not tested on these screens yet
+- Car screens of unknown makers: the app now also listens to Android's system values and global settings, to messages with short names such as ACTION_DOOR_STATE, and finds the messages of built-in apps on Android 5 and newer that keep their code in a separate file
+- **Send car report to the developer**, on the doors and lights page and the live page: write what does not work and tap Send. No file or USB stick needed. Without internet it waits for the next Wi-Fi. It goes only when you tap Send
+- The car report also holds what changed on that page, as numbers only, and the names of the screen's services, so support for a new screen can be added
+
+**Fixed**
+- **Set as home** did nothing when another home screen had been set with Always. Now it opens the list of home screens every time, on the button, in the first guide and in the reminder. Where a car screen has no such list, it opens Android's page for it
+- Switching off the top bar of the car screen had no effect until the car started again. It now goes away at once, also on Android 4.4, and stays away after a message was open
+- A driver who never chose a map country was counted as Pakistan. The app now sends no country until one is chosen, so ads for one country reach only drivers who chose it
+
+**Improved**
+- FYT screens (Teyes, Joying, Mekede and others): 500 values of the car are read instead of 200
+- Sharing the app sends the new address, speedchime.online
+
 ## 20.5 (31 December 2026)
 **Fixed**
 - The car report can be saved again on Android 6 and newer: the app now asks for storage first ([#5](https://github.com/hassandevtips/speed-chime/issues/5))
