@@ -2,31 +2,39 @@
 
 # Speed Chime
 
-**A free car home screen and speed alert app for Pakistan, made for old Android car screens.**
+**A free car home screen and speed alert app for Pakistan, India, Saudi Arabia and the UAE, made for old Android car screens.**
 
 ### ✅ Works on Android 4.0 up to Android 14
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 19.7](https://hassandevtips.github.io/speed-chime/SpeedChime-19.7.apk) (6.9 MB, free, no ads, no account)
+### [⬇ Download version 20.2](https://hassandevtips.github.io/speed-chime/SpeedChime-20.2.apk) (6.9 MB, free, no ads, no account)
 
 ### [▶ Try it in your browser](https://hassandevtips.github.io/speed-chime/)
 
 <p align="center"><img src="docs/home.png" width="860" alt="The home screen in some of its 45 looks"></p>
 
-Many cars in Pakistan have an Android screen that is too old for today's apps. Speed Chime gives these screens a modern look, and it
+Many cars have an Android screen that is too old for today's apps. Speed Chime gives these screens a modern look, and it
 works without internet while you drive.
 
-## Made for Pakistan
+## Made in Pakistan, for four countries
 
-- **Offline map of all of Pakistan** with streets and shops. Download it once on Wi-Fi (about 190 MB)
-- **Drives on the left**, with your lane, U-turns, side roads, traffic lights, railway crossings and toll booths ahead
+- **Offline maps** with streets and shops. Choose your country in Settings, Map and weather, and download once on Wi-Fi:
+
+  | Country | Map | Size |
+  |---|---|---|
+  | Pakistan | One map | 190 MB |
+  | India | Six parts, as many as you need, or all in one | 120 to 520 MB each, or 1.5 GB |
+  | Saudi Arabia, UAE | One map of the Gulf states | 310 MB |
+
+  One country at a time. Once a week, on Wi-Fi, the app gets newer maps by itself
+- **Drives on the left or on the right**, as in your country, with your lane, U-turns, side roads, traffic lights, railway crossings and toll booths ahead
 - **Speed limits and lanes from the map**, with your own limits for motorways, main roads and streets
-- **Prayer times and Qibla** from the place of your car, without internet (Karachi method and Hanafi Asr; both can be changed)
-- **Weather for 7 days, also without internet**, for your place and the main cities, with a warning before fog
+- **Prayer times and Qibla** from the place of your car, without internet (the usual method of your country; you can change it)
+- **Weather for 7 days, also without internet**, for your place, and in Pakistan also the main cities, with a warning before fog
 - **Bismillah on the home screen**, or Salam, Mashallah or your own words
 
-The speed alerts, home screen, music page and prayer times also work in other countries. The offline map is only for Pakistan.
+The speed alerts, home screen, music page and prayer times also work in other countries. There is no offline map for them yet.
 
 ## What it does
 
