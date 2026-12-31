@@ -104,6 +104,10 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 **Found a problem?** Write it under [Issues](https://github.com/hassandevtips/speed-chime/issues) with the name of your car screen, its Android version and a photo.
 
+## Support
+
+Speed Chime is free. If it helps you on the road, you can [buy me a coffee ☕](https://buymeacoffee.com/hassandevtips).
+
 ## Please drive carefully
 
 Speed Chime helps, but it can be wrong. Road signs, the police and your own eyes always come first. Set it up while parked.
