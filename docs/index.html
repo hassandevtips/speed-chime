@@ -63,6 +63,10 @@ a{color:#8fa2ff;text-decoration:none}
 .statcard b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
 .statcard span{color:#9a9aa6;font-size:13px}
 .getfree{background:linear-gradient(150deg,#3d5afe,#6a3df5);border:0;color:#fff;text-align:center}
+.rated{margin:16px 0 0;font-size:15px}
+.rated b{font-size:19px;margin:0 8px}
+.stars{position:relative;display:inline-block;font-size:22px;line-height:1;letter-spacing:2px;color:#80808e;white-space:nowrap;vertical-align:-2px}
+.stars i{position:absolute;left:0;top:0;overflow:hidden;font-style:normal;color:#f5a623}
 .getfree b{display:block;font-size:18px;font-weight:600}
 .getfree p{color:#dfe2ff;font-size:13.5px;margin:4px 0 14px}
 .getfree .go{display:block;background:#ffffff22;border:1px solid #ffffff33;border-radius:11px;min-height:44px;line-height:44px;color:#fff;font-weight:600}
@@ -282,6 +286,7 @@ var look = (function () {
 <h1>Your old car screen can <span class="grad">look this good</span></h1>
 <p>A beautiful home screen with speed-camera and over-speed alerts, built for old Android head units. Made in Pakistan, with offline maps of Pakistan, India, Saudi Arabia and the UAE.</p>
 <div class="acts"><a class="primary" href="SpeedChime-20.5.apk">Download 20.5</a><button type="button" id="tour" class="ghost needs">Take a test drive</button></div>
+<p class="rated" id="rated" style="display:none"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;<i id="rStars">&#9733;&#9733;&#9733;&#9733;&#9733;</i></span><b id="rAverage"></b><span id="rCount"></span></p>
 <img class="still" src="screen.jpg" alt="The Speed Chime home screen">
 </div>
 <dl class="tiles" id="numbers">
@@ -378,6 +383,18 @@ var look = (function () {
   // A new week begins at zero, so the last full week counts until this one is ahead.
   var most = 0, inUse = function (n) { if (n > most) show("nWeek")(most = n); };
   ask("get", "week-" + week, inUse); ask("get", "week-" + (week - 1), inUse);
+  // The stars that drivers gave inside the app, all of them. Nothing is shown until there are some.
+  var r = new XMLHttpRequest();
+  r.onload = function () {
+    if (r.status !== 200) return;
+    var a = JSON.parse(r.responseText), at = function (id) { return document.getElementById(id); };
+    if (!(a.count > 0)) return;
+    at("rStars").style.width = a.average * 20 + "%";
+    at("rAverage").innerHTML = Number(a.average).toFixed(1) + " of 5";
+    at("rCount").innerHTML = "from " + Number(a.count) + (a.count === 1 ? " driver" : " drivers");
+    at("rated").style.display = "";
+  };
+  r.open("GET", "https://panel.speedchime.online/api?api=ratings"); r.send();
 })();
 </script>
 <script src="try/android.js"></script>
