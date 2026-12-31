@@ -106,7 +106,9 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 ## Support
 
-Speed Chime is free. If it helps you on the road, you can [buy me a coffee ☕](https://buymeacoffee.com/hassandevtips).
+Speed Chime is free. If it helps you on the road, you can buy me a coffee:
+
+<a href="https://buymeacoffee.com/hassandevtips"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a>
 
 ## Please drive carefully
 

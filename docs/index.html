@@ -235,7 +235,13 @@ var look = (function () {
 .look{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid #ffffff1f;border-radius:11px;background:none;color:#d6d6de;font:inherit;font-weight:500;cursor:pointer}
 .look:hover{background:#ffffff0d}
 .look svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:520px){.look span{display:none}.look{padding:0 12px}}
+.coffee{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:11px;background:#ffdd00;font-weight:600;font-size:15px;white-space:nowrap}
+.coffee,footer a.coffee{color:#14120a}.coffee:hover{background:#ffe640}
+.coffee svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer .support img{display:block;width:180px;height:auto}
+@media(max-width:1080px){.bar .coffee span{display:none}.bar .coffee{padding:0 11px}}
+@media(max-width:520px){.look span{display:none}.look{padding:0 12px}.bar{gap:10px}.bar .ctrl{gap:8px;margin-left:auto}}
+@media(max-width:400px){.brand b{letter-spacing:.06em}.bar .dl{padding:0 13px}}
 
 .main .in{max-width:none;padding:0}
 
@@ -251,7 +257,7 @@ var look = (function () {
 <header class="bar">
 <div class="brand"><img src="try/icon.png" alt=""><b>Speed Chime</b></div>
 <nav><a href="#demo">Live demo</a><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
-<div class="ctrl"><button type="button" class="look" id="look"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span></button><a class="dl" href="SpeedChime-20.5.apk">Download</a></div>
+<div class="ctrl"><a class="coffee" href="https://buymeacoffee.com/hassandevtips" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6zM17 10h1.500a2.500 2.500 0 010 5H17M8 3v2.500M12.500 3v2.500"/></svg><span>Buy me a coffee</span></a><button type="button" class="look" id="look"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span></button><a class="dl" href="SpeedChime-20.5.apk">Download</a></div>
 </header>
 <script>
 (function () {
@@ -362,7 +368,8 @@ var look = (function () {
 </div>
 </section>
 <footer>
-<p><a href="https://github.com/hassandevtips/speed-chime/issues">Ask for a feature or report a problem</a> &nbsp; <a href="https://github.com/hassandevtips/speed-chime">All features on GitHub</a> &nbsp; <a href="https://buymeacoffee.com/hassandevtips">Buy me a coffee</a></p>
+<p><a href="https://github.com/hassandevtips/speed-chime/issues">Ask for a feature or report a problem</a> &nbsp; <a href="https://github.com/hassandevtips/speed-chime">All features on GitHub</a></p>
+<p class="support"><a href="https://buymeacoffee.com/hassandevtips"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a></p>
 <p>&copy; Hassan Shahzad. Not connected to any car maker. Fonts: Barlow, Amiri Quran (SIL Open Font License). Front car based on Car Concept by Darmstadt Graphics Group (CC BY 4.0), changed.</p>
 </footer>
 </div>
