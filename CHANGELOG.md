@@ -2,8 +2,13 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 20.8 (31 December 2026)
+
+**Changed**
+- **New Year show**, new and simpler: it now plays on your own home screen, in every theme. The lights of the screen go down, only your car on its road stays lit, and the fireworks rise from there and light it up. A ring in the colour of your theme counts the last ten seconds, then comes 2027 with the flag of the country whose map you use. Afterwards the home screen is back as it was. Nothing is cut off at the edges
+- The app is smaller again, because the separate picture of a road and a city is gone
+
 ## 20.7 (31 December 2026)
-Test version. Drivers who switched on **Get test versions first** get it now; everybody else after testing.
 
 **Added**
 - **New Year show**: at midnight on 31 December your car stands on a wet road before the city, and hundreds of lights in the sky count down the last ten seconds, then show 2027 and the flag of the country whose map you use. The fireworks light up your car and the road, in every theme. While you drive it does not start, and it ends when you drive off
@@ -25,7 +30,6 @@ Test version. Drivers who switched on **Get test versions first** get it now; ev
 - When the car was switched on again, the screen showed the app that was open before, for example the camera. Now the Speed Chime home screen comes up after each start, when "Open when the car starts" is on. It waits while the car is reversing, and does nothing once you have touched the home screen or are driving
 
 ## 20.6 (31 December 2026)
-Test version. Drivers who switched on **Get test versions first** get it now; everybody else after testing.
 
 **Added**
 - New theme **Aurora**, designed by Hassan Shahzad, for night, dusk and day. The apps are in a column on the left, with new line icons. A tall card shows the speed, limit, road and your car, with fuel, gear, safe driving and average below. Beside it are the live map with the next camera, pump or signal, the song, buttons for Bluetooth, Wi-Fi, phone and settings, and the next prayer and service

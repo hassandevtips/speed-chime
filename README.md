@@ -8,13 +8,13 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 20.5](https://speedchime.online/SpeedChime-20.5.apk) (7.5 MB, free, no account)
+### [⬇ Download version 20.8](https://speedchime.online/SpeedChime-20.8.apk) (13.1 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
 [What changed in each version](CHANGELOG.md)
 
-<p align="center"><img src="docs/home.png" width="860" alt="The home screen in some of its 48 looks"></p>
+<p align="center"><img src="docs/home.png" width="860" alt="The home screen in some of its 51 looks"></p>
 
 Many cars have an Android screen that is too old for today's apps. Speed Chime gives these screens a modern look, and it
 works without internet while you drive.
@@ -50,8 +50,9 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 **Home screen**
 - A real 3D car in nine colours, or one of twelve other shapes, on a moving road with real bends. Trees and street lamps appear only where the map has them
-- **48 themes**: sixteen kinds, each for day, dusk and night, also changing by itself:
+- **51 themes**: seventeen kinds, each for day, dusk and night, also changing by itself:
   - Cockpit, cards in three columns: song, alerts and weather, the live map over the road, and the speed over your car from the front
+  - Aurora, with the apps in a column on the left: a tall card with your speed, limit, car and fuel, the live map with what comes next, the song, quick buttons for the connections, and the next prayer and service
   - Calm, with your car from above: its doors, lights and boot while parked, and the road with the next U-turn or signal while driving
   - Dots, with a ring of dots for the speed, the road on one side and the song on the other
   - Glow, a dark road lit red along its edges, with a large speed
@@ -98,7 +99,7 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 **A speed limit or a lane is wrong.** This data comes from [OpenStreetMap](https://www.openstreetmap.org), where anyone can correct it. Hold the road on the home screen to set the lanes yourself.
 
-**What does it send?** There is no account and no tracking of people. Your trips stay on the car screen. The home screen can show a small picture from a sponsor; the app then counts how often it was seen and tapped, and whether the car was moving. Once after installing, and once a week while you use it, the app adds one to a public counter at [Abacus](https://v2.jasoncameron.dev/abacus). After an update check on Wi-Fi it can also send the developer a random number, the app version, the Android version, the screen model, the car company you choose from a list and what went wrong in the app, to count cars and fix problems. Never your name, number plate, place or trips. You can switch this off in Settings, Update and about. It goes online only for updates, for the weather (it asks [Open-Meteo](https://open-meteo.com) for your area, about 10 km exact), for lanes and limits (it asks OpenStreetMap for the area around you), for the album picture (it asks Apple with the names of the song and singer), and without the offline map also for map pictures and the name of the road you are on (it asks OpenStreetMap with your position).
+**What does it send?** There is no account and no tracking of people. Your trips stay on the car screen. The home screen can show a small picture from a sponsor; the app then counts how often it was seen and tapped, and whether the car was moving. Once after installing, and once a week while you use it, the app adds one to a public counter at [Abacus](https://v2.jasoncameron.dev/abacus). After an update check on Wi-Fi it can also send the developer a random number, the app version, the Android version, the screen model, the car company you choose from a list and what went wrong in the app, to count cars and fix problems. If you tap **Send car report to the developer**, it also sends what that report holds: the names of your car screen's built-in apps, services, messages and settings, numbers that changed while you tested, the last error and your own words. Never your name, number plate, place or trips. You can switch this off in Settings, Update and about. It goes online only for updates, for the weather (it asks [Open-Meteo](https://open-meteo.com) for your area, about 10 km exact), for lanes and limits (it asks OpenStreetMap for the area around you), for the album picture (it asks Apple with the names of the song and singer), and without the offline map also for map pictures and the name of the road you are on (it asks OpenStreetMap with your position).
 
 **It says "App not installed", or does not install?** Get the newest version here: versions before 17.3 do not install on every new screen. Delete the old file and download it again. On Android 8 or newer, turn on **Allow from this source** for the browser or file manager you open it with. If Google Play Protect says the app was made for an older Android, that is true: tap **More details**, then **Install anyway**, if you trust the app.
 
@@ -123,4 +124,4 @@ Developer: **Hassan Shahzad**
 
 Map data © OpenStreetMap contributors (ODbL). Drawn with [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL 3) and
 [AndroidSVG](https://github.com/BigBadaboom/androidsvg) (Apache 2.0). Secure connections on Android 4 with
-[BearSSL](https://bearssl.org) (MIT). The car seen from the front is based on Car Concept by Darmstadt Graphics Group, for Khronos ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), changed. Details in [libs/README.txt](libs/README.txt).
+[BearSSL](https://bearssl.org) (MIT). The cars of the welcome film are made from [these 3D models](https://speedchime.online/film-licences.txt) (CC BY 4.0, one CC BY-SA 4.0). The car seen from the front is based on Car Concept by Darmstadt Graphics Group, for Khronos ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), changed. Details in [libs/README.txt](libs/README.txt).
