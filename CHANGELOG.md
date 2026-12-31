@@ -1,0 +1,241 @@
+# Version history
+
+Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
+
+## 20.5 (31 December 2026)
+**Fixed**
+- The car report can be saved again on Android 6 and newer: the app now asks for storage first ([#5](https://github.com/hassandevtips/speed-chime/issues/5))
+- An ad that was switched off stayed on the home screen while the car was on Wi-Fi. It now goes away within about 10 minutes
+
+**Improved**
+- The home screen no longer waits while the app talks to its server
+
+## 20.4 (31 December 2026)
+**Added**
+- Cockpit theme for day, dusk and night: your car from the front, live map, road, song, alerts and weather on one screen
+
+**Improved**
+- Play on the home screen starts the phone's music over Bluetooth without opening the screen's own music app, on supported screens
+- An ad has its own place in every theme and covers nothing
+
+**Fixed**
+- "Car computer not connected" was shown on some cars although doors and lights worked
+
+## 20.3 (31 December 2026)
+**Improved**
+- The app checks in with its server right after an update
+- Large ad pictures use less memory on old screens
+
+## 20.2 (31 December 2026)
+Includes 20.0 and 20.1, which were not released on their own.
+
+**Added**
+- The home screen can show a small ad picture, chosen by the map country
+- The lights and doors menu shows whether the car's computer is connected
+
+**Improved**
+- More cars learn their doors, boot and indicators, including the Toyota Yaris
+
+**Technical**
+- New server for usage counts, problem reports and ads
+
+## 19.8 (30 December 2026, test version, for everyone with 20.2)
+**Added**
+- Offline maps for India (in parts), Saudi Arabia and the UAE, besides Pakistan
+- Maps update by themselves once a week on Wi-Fi
+- Driving on the right where your country does
+
+## 19.7 (30 December 2026)
+**Improved**
+- Restaurants, pumps and mosques by name on expressways: found up to 160 m beside the road, also on roads without a name, and shown faster
+
+## 19.6 (30 December 2026)
+**Added**
+- The map can turn with the car, so the way ahead is up: Settings, Map and weather ([#8](https://github.com/hassandevtips/speed-chime/issues/8))
+- Restaurants, pumps and mosques beside expressways, with names on the map
+
+## 19.5 (30 December 2026)
+**Added**
+- Set the end of the speedometer, 160 to 240 km/h: Settings, My car ([#2](https://github.com/hassandevtips/speed-chime/issues/2))
+- Set the odometer by hand: Settings, My car ([#4](https://github.com/hassandevtips/speed-chime/issues/4))
+
+**Fixed**
+- After a cold start the app asked for the map again although it was downloaded ([#6](https://github.com/hassandevtips/speed-chime/issues/6))
+
+**Improved**
+- Finds the right Bluetooth page on more car screens
+
+## 19.4 (30 December 2026)
+- New Drive theme: black and clean, with your lane in blue, the live map and the road ahead
+- Pumps and restaurants by name while you drive
+
+## 19.3 (30 December 2026, test version)
+- Now installs on the latest Android (14 and newer): the app asks for location the new way, and for drawing the floating speed over other apps
+- Old car screens are unchanged
+
+## 19.2 (30 December 2026)
+- Brand logos for Toyota, Honda, Nissan, Mazda, Lexus, Subaru, Mitsubishi, Daihatsu added under the door light
+
+## 19.1 (30 December 2026)
+- Brand logos under the door light for Suzuki, Changan, MG, Haval, Kia, Hyundai and more
+- Review ask now shows while parked
+- New reminder to set Speed Chime as your car home screen
+
+## 19.0 (30 December 2026)
+- Review now shows for drivers who have not rated
+- Each car company shows its own name badge under the door light
+- Nearby fuel station and restaurant names show at the top while driving
+
+## 18.8 (30 December 2026)
+- Petrol pumps, mosques and restaurants show beside the road
+- New app icon
+- Open your own music app with one tap
+- Better GPS and easier learning of doors and lights
+
+## 18.7 (30 December 2026)
+- GPS fix: finds the position in more car screens, also where only Google Maps found it
+- Tap the GPS message for a check
+
+## 18.6 (30 December 2026)
+- Choose your car company: Toyota, Honda, Suzuki, Nissan and 36 more
+- Each one keeps its own logo picture
+
+## 18.5 (30 December 2026)
+- Reminder when the headlights are on by day, every time and also while standing
+- Choose your own logo inside the app, one for each make of car
+
+## 18.4 (29 December 2026)
+- Easier learning of doors, lights and gear: just follow the sounds
+- Works with more car screens
+- Tap the GPS message to see what is wrong and restart GPS
+
+## 18.3 (29 December 2026)
+- Two new looks: Glow, a dark road lit red, and a new Calm with a large panel
+- Ready for a paid plan later; everything is free now
+
+## 18.2 (29 December 2026)
+- The home screen no longer starts again after other apps
+- Clearer Calm theme
+
+## 18.1 (29 December 2026)
+- New Dots theme, themes as pictures, a real welcome light with your own logo, yellow lights on light themes
+
+## 18.0 (29 December 2026)
+- New Calm theme, and the name of your car shines on the ground when a door opens
+
+## 17.9 (29 December 2026)
+- The start screen and sound come once, when the car starts
+
+## 17.8 (29 December 2026)
+- Mute button on the home screen
+
+## 17.7 (29 December 2026)
+- Tells you why GPS is not working, and works on screens that send no speed
+
+## 17.6 (29 December 2026)
+- New website with a live test drive
+- The developer sees how many cars use the app, as a number only
+
+## 17.5 (29 December 2026)
+- Looks for updates whenever Wi-Fi connects, and asks you to update when the car stands
+
+## 17.4 (29 December 2026)
+- The developer can see how many installations there are, as a number only
+- You can switch it off
+
+## 17.3 (29 December 2026)
+- Now also installs on newer screens with other processors
+
+## 17.2 (29 December 2026)
+- The door message goes away after 5 seconds
+- The car's own door window stays hidden
+
+## 17.1 (28 December 2026)
+- Fill-ups are added to Car care by themselves
+- Litres in the tank on the home screen
+
+## 17.0 (28 December 2026)
+- New Car care: enter when the oil was changed and see what is left
+- Better fuel log
+
+## 16.8 (28 December 2026)
+- Fuel average shows at once
+- Sport sound removed
+
+## 16.7 (28 December 2026)
+- All reminders speak now
+- Faster reminders after 15 seconds
+- New Purple theme
+
+## 16.6 (28 December 2026)
+- Headlights: only one question a night when your car does not report its lights
+
+## 16.5 (28 December 2026)
+- Alerts always have the same soft volume
+- Light colour for all themes, to match your ambient light
+
+## 16.4 (28 December 2026)
+- Sport sound is smooth and much quieter
+- Listen button switches the voice on
+
+## 16.3 (28 December 2026)
+- Sport sound is smooth and much quieter
+- Listen button switches the voice on
+
+## 16.2 (28 December 2026)
+- Deep V8 sport sound, fuel average on every theme, voice fixed, gear D and P
+
+## 16.1 (28 December 2026)
+- Pro theme is cleaner with bigger text
+- Sport button has a sports car
+
+## 16.0 (28 December 2026)
+- Sport button with engine sound, 7 voice helpers, and a tidy Settings page
+
+## 15.3 (28 December 2026)
+- Headlights: on at night, off in the morning, with your chosen voice
+- Rain, snow and fog on the road, fuel gauge
+
+## 15.2 (28 December 2026)
+- Rain, storm, snow and fog on the road, a fuel gauge, and a new natural voice
+
+## 15.1 (28 December 2026)
+- New Pro theme, a gear test, buildings from the map, and the headlight reminder repeats when the car tells that they are off
+
+## 15.0 (28 December 2026)
+- A real 3D car in nine colours, and a speed dial up to 240
+
+## 14.9 (28 December 2026)
+- 15 new themes, a bird view above 40 km/h, many more road signs, weather and prayer time on every home screen, and volume and delay for the door sound
+
+## 14.8 (28 December 2026, test version)
+- Door sound: its own volume, delay before the first beep and time between beeps (Settings)
+
+## 14.7 (28 December 2026)
+- Weather that works offline, fog warning, smooth driving, cost of a drive, a soft beep while a door is open, and chimes that sound at volume 0
+
+## 14.6 (28 December 2026, test version)
+- Weather that works offline, fog warning, smooth driving, cost of a drive, a soft beep while a door is open, and chimes that sound at volume 0
+
+## 14.5 (28 December 2026, test version)
+- Weather that works offline, fog warning, smooth driving, cost of a drive, a soft beep while a door is open, and chimes that sound at volume 0
+
+## 14.4 (28 December 2026)
+- New: you can choose to get test versions first (Settings, Update)
+
+## 14.3 (28 December 2026)
+- Fixed: a black strip at the top squeezed the home screen on some car screens
+
+## 14.2 (27 December 2026)
+- New Full info look with fuel, prayer times, doors, mileage and more
+- At higher speed the view opens and shows more of the road ahead
+
+## 14.1 (27 December 2026)
+- Trees and street lamps beside the road, only where the map has them
+- New guide for Pakistan on GitHub
+
+## 14.0 (27 December 2026)
+- First version for everyone: prayer times and Qibla without internet, a short guide for new drivers, and no more Developer options
+
+## Before 14.0 (27 December 2026)
+Versions 9.0 to 13.6 were the developer's own versions, before the app was offered to everyone. They brought updates inside the app, automatic lanes, doors and lights from the car, traffic lights and U-turns ahead, speed limits from the map, Bluetooth music, and the Map and Horizon themes.
