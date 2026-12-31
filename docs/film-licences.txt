@@ -1,0 +1,21 @@
+Pictures of the welcome film and of the New Year show
+
+Drawn for Speed Chime from these 3D models. Changed: made lighter, repainted, badges and lettering taken off, lit and animated.
+
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  corollaold   "Toyota Corolla" by Nieve5677, https://sketchfab.com/3d-models/toyota-corolla-723da379600d4fb9a3e9687e99ca68d5
+  fortuner     "Toyota-fortuner-2023" by echobeatstudios, https://sketchfab.com/3d-models/toyota-fortuner-2023-ca3a3e3658774e819931df84caf0818a
+  landcruiser  "Toyota Land Cruiser J200 2017" by David_Holiday, https://sketchfab.com/3d-models/toyota-land-cruiser-j200-2017-374e85a6e18743429f6d9c0e7bbffb3c
+  hilux        "Toyota Hilux Revo Prerunner 2021" by Asadawut.Kaewma, https://sketchfab.com/3d-models/toyota-hilux-revo-prerunner-2021-04ae6d8e07e84f55a9e1d7e3261be171
+  civic        "Honda Civic 2022" by Ricy, https://sketchfab.com/3d-models/honda-civic-2022-free-download-d5ca29a5d2f341b691118ffb5560b19b
+  city         "Honda City 2017" by dewa, https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e
+  crv          "2025 Honda CR-V 1.5 VTEC Turbo CVT" by palma123.jaat, cabin by Decar, https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005
+  mehran       "Maruti 800 AC" by BHP3D, https://sketchfab.com/3d-models/maruti-800-ac-adcc7ff83891422d9f3dcaf55debc073
+  bolan        "Suzuki Carry Minivan" by ProPolyModels, https://sketchfab.com/3d-models/suzuki-carry-minivan-5c0007c0c6ed4d298b8c80646efa09d2
+
+CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ - the pictures in the folder corolla may be shared under the same licence
+  corolla      "toyota-corolla-e170-2017" by Blender Boy, https://sketchfab.com/3d-models/toyota-corolla-e170-2017-d87af59849814c5cb35a0c233f2c2f19
+
+The sounds are Speed Chime's own; the voice is made with Kokoro (Apache 2.0).
+
+The road, the city, the fireworks and their sound were made for Speed Chime. Flags: flag-icons, MIT, see assets/flags/LICENSE.txt.

@@ -2,6 +2,28 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 20.7 (31 December 2026)
+Test version. Drivers who switched on **Get test versions first** get it now; everybody else after testing.
+
+**Added**
+- **New Year show**: at midnight on 31 December your car stands on a wet road before the city, and hundreds of lights in the sky count down the last ten seconds, then show 2027 and the flag of the country whose map you use. The fireworks light up your car and the road, in every theme. While you drive it does not start, and it ends when you drive off
+- A **Fireworks** button on the home screen on 31 December and 1 January. It can be switched off in Settings, Home screen
+- **Newer speed cameras**: once a week on Wi-Fi the app gets the list of all speed cameras of your country from OpenStreetMap, because the offline map is rebuilt less often. They add to the cameras of the map, only count on your own road and direction, and follow the switch **Update maps by itself**
+- **Settings look new**: short names with a line of explanation, groups, icons, and a touch anywhere on a row works
+- Welcome film: when the car starts, the logo of your car company lights up with its name, your car drives in from the dark in your own colour, and a voice welcomes you. Then the home screen starts, in every theme. A touch skips it, and it ends by itself when you drive off
+- Ten cars: Corolla 2017 to 2020, Corolla 2009 to 2013, Fortuner, Land Cruiser, Hilux Revo, Civic, City, CR-V, Mehran and Bolan. Other companies show their logo and name
+- **Words to speak**: type a text in Settings, Home screen, Welcome screen, and the car says it at the start, in English, Urdu or Hindi letters. It needs a voice engine on the car screen; without one the recorded welcome plays
+- **Your welcome message**: write your own words, up to 40 letters, for the end of the film
+- Your own logo picture for the film, the same one as under the door
+- All of it is in Settings, Home screen, **Welcome screen**, with a button to see the film now and an Off choice
+
+**Fixed**
+- When the car starts, the welcome film comes first and the home screen after it. The home screen no longer flashes before the film
+- **Bluetooth music** showed no song, and the buttons did nothing, on car screens that are not from Autochips. The app only knew that one maker. Now it also asks Android's own Bluetooth player (Android 6 and newer), FYT screens (Joying, Teyes and others), and screens from Microntek, Topway, NWD, QF, nFore and Goodocom: song, singer, playing or paused, play, pause, next and previous. Where the screen tells the time, that shows too. Tested here with stand-ins for these screens, not yet on real ones
+- The car report also lists the maker's own car services in Android with their calls. HCN screens (Nakamichi and others) keep doors and lights there
+- The car report now says which Bluetooth player was found and what it answered, without the song's name
+- When the car was switched on again, the screen showed the app that was open before, for example the camera. Now the Speed Chime home screen comes up after each start, when "Open when the car starts" is on. It waits while the car is reversing, and does nothing once you have touched the home screen or are driving
+
 ## 20.6 (31 December 2026)
 Test version. Drivers who switched on **Get test versions first** get it now; everybody else after testing.
 
