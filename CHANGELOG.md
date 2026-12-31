@@ -2,6 +2,15 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.1 (31 December 2026)
+
+**Changed**
+- The New Year show is short and small: seven fireworks in nine seconds instead of twenty-four in fifteen, with the sound to match
+- Rain and fog move while the car is parked again, as before 21.0. Fog now needs half the work and looks the same
+
+**Faster**
+- The map of the home screen builds less anew each time it is drawn
+
 ## 21.0 (31 December 2026)
 
 **Fixed**
