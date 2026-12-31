@@ -16,6 +16,12 @@ CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ - the pictures in the folder corolla may be shared under the same licence
   corolla      "toyota-corolla-e170-2017" by Blender Boy, https://sketchfab.com/3d-models/toyota-corolla-e170-2017-d87af59849814c5cb35a0c233f2c2f19
 
-The sounds are Speed Chime's own; the voice is made with Kokoro (Apache 2.0).
+The sounds of the welcome film are Speed Chime's own; the voice is made with Kokoro (Apache 2.0).
 
-The road, the city, the fireworks and their sound were made for Speed Chime. Flags: flag-icons, MIT, see assets/flags/LICENSE.txt.
+The pictures of the fireworks were made for Speed Chime. Flags: flag-icons, MIT, see assets/flags/LICENSE.txt.
+
+Sound of the New Year show: real recordings from freesound.org, all CC0 (public domain), as cut for the ESC-50 collection. Changed: cut, mixed, slowed.
+  "Fireworks - explode and fizz" by soundmary, https://freesound.org/people/soundmary/sounds/117615/
+  "Fireworks July 3, 2012" by daveincamas, https://freesound.org/people/daveincamas/sounds/160563/
+  "Fireworks July 4, 2012" by daveincamas, https://freesound.org/people/daveincamas/sounds/160614/
+  "cheering and clapping crowd 1" and "2" by AlaskaRobotics, https://freesound.org/people/AlaskaRobotics/sounds/221568/ and /221567/

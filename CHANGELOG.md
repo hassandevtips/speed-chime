@@ -2,6 +2,11 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 20.9 (31 December 2026)
+
+**Changed**
+- The New Year fireworks have a real sound now: recordings of real fireworks and a cheering crowd, each bang together with its picture
+
 ## 20.8 (31 December 2026)
 
 **Changed**

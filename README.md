@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 20.8](https://speedchime.online/SpeedChime-20.8.apk) (13.1 MB, free, no account)
+### [⬇ Download version 20.9](https://speedchime.online/SpeedChime-20.9.apk) (13.2 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
