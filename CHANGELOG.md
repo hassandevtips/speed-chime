@@ -2,6 +2,20 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.0 (31 December 2026)
+
+**Fixed**
+- New Year fireworks did not run well. They were pictures that faded into each other, so the sparks jumped, each one began as a blurry spot, and a slow car screen could be late with them or show none. Now the app draws every spark live: it flies out, slows down, falls and goes out. Nothing has to load first, and it is sharp on every screen
+- While the show plays, the home screen below costs almost no work, and a very slow screen gets fewer sparks instead of a jerky picture
+
+**Faster**
+- In rain and fog the whole home screen was drawn 20 times a second, even while the car was parked. Now rain and fog move only while you drive
+- A parked home screen is refreshed once a second instead of twice, and the map is not drawn again when nothing has turned
+- The app is a third smaller than 20.9 and needs less memory when the car starts
+
+**Removed for now**
+- The welcome film when the car starts, with its settings (car, message, words to speak). The start screen of your theme and the start sound are back as in 20.6
+
 ## 20.9 (31 December 2026)
 
 **Changed**

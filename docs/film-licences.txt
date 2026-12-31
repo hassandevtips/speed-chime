@@ -1,6 +1,14 @@
-Pictures of the welcome film and of the New Year show
+Pictures and sounds of the New Year show
 
-Drawn for Speed Chime from these 3D models. Changed: made lighter, repainted, badges and lettering taken off, lit and animated.
+The pictures of the fireworks were made for Speed Chime. Flags: flag-icons, MIT, see assets/flags/LICENSE.txt.
+
+Sound of the New Year show: real recordings from freesound.org, all CC0 (public domain), as cut for the ESC-50 collection. Changed: cut, mixed, slowed.
+  "Fireworks - explode and fizz" by soundmary, https://freesound.org/people/soundmary/sounds/117615/
+  "Fireworks July 3, 2012" by daveincamas, https://freesound.org/people/daveincamas/sounds/160563/
+  "Fireworks July 4, 2012" by daveincamas, https://freesound.org/people/daveincamas/sounds/160614/
+  "cheering and clapping crowd 1" and "2" by AlaskaRobotics, https://freesound.org/people/AlaskaRobotics/sounds/221568/ and /221567/
+
+The welcome film of versions 20.7 to 20.9 used these 3D models, changed: made lighter, repainted, badges and lettering taken off, lit and animated.
 
 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
   corollaold   "Toyota Corolla" by Nieve5677, https://sketchfab.com/3d-models/toyota-corolla-723da379600d4fb9a3e9687e99ca68d5
@@ -15,13 +23,3 @@ CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ - the pictures in the folder corolla may be shared under the same licence
   corolla      "toyota-corolla-e170-2017" by Blender Boy, https://sketchfab.com/3d-models/toyota-corolla-e170-2017-d87af59849814c5cb35a0c233f2c2f19
-
-The sounds of the welcome film are Speed Chime's own; the voice is made with Kokoro (Apache 2.0).
-
-The pictures of the fireworks were made for Speed Chime. Flags: flag-icons, MIT, see assets/flags/LICENSE.txt.
-
-Sound of the New Year show: real recordings from freesound.org, all CC0 (public domain), as cut for the ESC-50 collection. Changed: cut, mixed, slowed.
-  "Fireworks - explode and fizz" by soundmary, https://freesound.org/people/soundmary/sounds/117615/
-  "Fireworks July 3, 2012" by daveincamas, https://freesound.org/people/daveincamas/sounds/160563/
-  "Fireworks July 4, 2012" by daveincamas, https://freesound.org/people/daveincamas/sounds/160614/
-  "cheering and clapping crowd 1" and "2" by AlaskaRobotics, https://freesound.org/people/AlaskaRobotics/sounds/221568/ and /221567/

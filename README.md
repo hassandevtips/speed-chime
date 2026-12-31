@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 20.9](https://speedchime.online/SpeedChime-20.9.apk) (13.2 MB, free, no account)
+### [⬇ Download version 21.0](https://speedchime.online/SpeedChime-21.0.apk) (8.9 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
@@ -124,4 +124,4 @@ Developer: **Hassan Shahzad**
 
 Map data © OpenStreetMap contributors (ODbL). Drawn with [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL 3) and
 [AndroidSVG](https://github.com/BigBadaboom/androidsvg) (Apache 2.0). Secure connections on Android 4 with
-[BearSSL](https://bearssl.org) (MIT). The cars of the welcome film are made from [these 3D models](https://speedchime.online/film-licences.txt) (CC BY 4.0, one CC BY-SA 4.0). The car seen from the front is based on Car Concept by Darmstadt Graphics Group, for Khronos ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), changed. Details in [libs/README.txt](libs/README.txt).
+[BearSSL](https://bearssl.org) (MIT). The New Year show uses [real recordings](https://speedchime.online/film-licences.txt) of fireworks (CC0). The car seen from the front is based on Car Concept by Darmstadt Graphics Group, for Khronos ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), changed. Details in [libs/README.txt](libs/README.txt).
