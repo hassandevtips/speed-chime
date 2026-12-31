@@ -8,3 +8,6 @@ native/bearssl: BearSSL 0.6, Copyright (c) 2016 Thomas Pornin, MIT licence (nati
 
 res/drawable-nodpi/*.png: set in Amiri Quran, Copyright 2010-2022 The Amiri Project Authors, SIL Open Font License 1.1
 (https://github.com/aliftype/amiri).
+
+res/drawable-nodpi/car_front_*.png: rendered from Car Concept, Darmstadt Graphics Group for Khronos, CC BY 4.0
+(https://github.com/KhronosGroup/glTF-Sample-Assets). Changed: own light, grille, wheels and colours, no logos.
