@@ -2,6 +2,19 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.9 (1 January 2027)
+
+**New**
+- When you add a place, Speed Chime asks for your name. It goes to the developer with the place and a helper number that is used for nothing else, so that you get an answer: the app tells you when your place is on the map, or why it was not added. Then you can add it again, move it or write how to find it
+- Your name on places you add can be changed in Settings, Map and weather
+
+**Fixed**
+- On some car screens the app closed by itself when the screen's own map or another app sent a message (about 60 cars)
+- The home screen could lose the road for a moment where the offline map has a hole
+- A few other rare crashes: with the loudness of the alerts, and right after stopping the alerts
+- A Wi-Fi that wants a sign-in could save its page in place of the map. Now the app says so
+- Places could land far away when the map was zoomed out. Now the app asks to zoom in first, does not take a place outside your country, and tells you when there is no road
+
 ## 21.8 (1 January 2027)
 
 **New**
