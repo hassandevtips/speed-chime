@@ -2,6 +2,11 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 22.3 (1 January 2027)
+
+**In test** (only for cars with "Get test versions" switched on in Settings)
+- My car on my phone: your phone shows where the car is parked, your trips with the speeds, and the songs you heard. It is off until you switch it on in Settings, and the car screen says at every start that it is on. Scan the code once, no account needed. Everything is locked in the car before it is sent, so only phones with your code can read it, not the developer and not the server. You see which phones look, one tap shuts them all out, and switching it off deletes everything. In a basement it shows the last place under the open sky, mostly the entrance
+
 ## 22.2 (1 January 2027)
 
 **New**
