@@ -2,6 +2,16 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 22.0 (1 January 2027)
+
+**New**
+- Test my car: a guided test of about a minute for the driver's door, the headlights and the brake. What your car sends is set up by itself, and you see live whether it is right. For what it does not send, the app says so in plain words
+- Nakamichi and other HCN screens: the headlights work by themselves, if the screen lets apps read them
+- The car report shows what moved in the test, and on Yunovo screens the names of what the car service offers, so more screens can be supported
+
+**Fixed**
+- Some networks send a web page in place of the map. Now the app notices it at once and takes the map from the next server
+
 ## 21.9 (1 January 2027)
 
 **New**

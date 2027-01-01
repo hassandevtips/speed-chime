@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 21.9](https://speedchime.online/SpeedChime-21.9.apk) (9.6 MB, free, no account)
+### [⬇ Download version 22.0](https://speedchime.online/SpeedChime-22.0.apk) (9.6 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
@@ -80,7 +80,7 @@ Speeds are in km/h everywhere, also in countries that use miles.
 **From the car itself** (only on RoadRover car screens)
 - A soft beep until every door and the boot are closed, with its own volume and delay
 - Reverse gear, and P, N and D when your car tells them (Car signals → Test the gear)
-- Open doors and boot, lights and indicators, mileage, fuel range and trip time. What does not come by itself can be taught by following a few sounds, also on many FYT and MTC car screens
+- Open doors and boot, lights and indicators, mileage, fuel range and trip time. What does not come by itself is found by a test of about a minute, or can be taught by following a few sounds, also on many FYT and MTC car screens
 - Next and previous on the steering wheel
 - The front camera with your speed, limit and signs over it
 
@@ -98,7 +98,7 @@ Speeds are in km/h everywhere, also in countries that use miles.
 
 ## Questions
 
-**Will it work in my car?** It needs Android 4.0 to 14 and GPS. Android 15 is not supported yet. It was tested in a car with a RoadRover screen (ATC-AC822X, Android 4.2.2, 1 GB memory). On other screens the speed alerts, map and home screen should work too, but doors, lights and mileage may not come by themselves. You can teach the app some of them in Settings.
+**Will it work in my car?** It needs Android 4.0 to 14 and GPS. Android 15 is not supported yet. It was tested in a car with a RoadRover screen (ATC-AC822X, Android 4.2.2, 1 GB memory). On other screens the speed alerts, map and home screen should work too, but doors, lights and mileage may not come by themselves. Test my car, in Settings under Doors, lights and indicators, sets up what your car sends in about a minute, or tells you that no signal came.
 
 **The speed differs from my dial.** Car dials show a few km/h more than the real speed. You can add a margin in Settings.
 
