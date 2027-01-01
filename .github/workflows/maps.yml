@@ -75,3 +75,5 @@ jobs:
       - run: |
           gh release view maps -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create maps -R "$GITHUB_REPOSITORY" --latest=false --title "Fresh maps" --notes "Offline maps for Speed Chime, built every week from OpenStreetMap data of Geofabrik. The app gets them by itself. © OpenStreetMap contributors, ODbL. Pumps, hospitals and restaurants in places-*.txt: Overture Maps Foundation, overturemaps.org." || true
           gh release upload maps /tmp/places-*.txt --clobber -R "$GITHUB_REPOSITORY"
+      - name: The app can ask for the date
+        run: curl -fsSIL -A "SpeedChime/10" "https://github.com/$GITHUB_REPOSITORY/releases/download/maps/places-PK.txt" | grep -i "^HTTP\|^last-modified"
