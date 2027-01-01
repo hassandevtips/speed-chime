@@ -1,0 +1,8 @@
+    <!-- SPEED CHIME: signs on the road that the usual mapping leaves out -->
+    <pois>
+        <osm-tag key="highway" value="speed_camera" zoom-appear="15" />
+        <osm-tag key="barrier" value="checkpoint" zoom-appear="15" />
+        <osm-tag key="traffic_calming" value="hump" zoom-appear="16" />
+        <osm-tag key="traffic_calming" value="bump" zoom-appear="16" />
+        <osm-tag key="traffic_calming" value="table" zoom-appear="16" />
+    </pois>
