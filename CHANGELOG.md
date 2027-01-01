@@ -2,6 +2,18 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.3 (1 January 2027, test version)
+
+**New**
+- Add a place the map does not have: petrol pump, restaurant, hospital, mosque, U-turn, check post, toll plaza, speed camera or speed breaker. Press and hold on the map, or Settings, Map and weather, Add a place. You see and hear it at once; other drivers get it after a check. Only the place is sent, never who added it
+- "Something here is gone": the same way, for a pump or check post that closed
+- Fresh maps: built every week from the newest OpenStreetMap data, with speed cameras, check posts and speed breakers in the map itself. They come by themselves on Wi-Fi, about once a month, or every week if you switch that on. The old map stays in use until the new one is complete
+- More petrol pumps, hospitals and restaurants, from Overture Maps
+- My tickets: what you wrote to the developer or reported, whether it is received, in work or solved, and the answer. The home screen tells you when there is one, and you can answer back
+
+**Fixed**
+- The list of trusted internet certificates had three that do not belong there, from the computer that builds the app. They are gone, and every build is checked for it now
+
 ## 21.2 (1 January 2027)
 
 **New**
