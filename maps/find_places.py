@@ -153,7 +153,10 @@ def main():
                 found[number] = left
             if known is None and not said.all_places:
                 print(f'{country}: OpenStreetMap did not answer, so the list also has places it may know. The app shows each only once.', flush=True)
-            write(said.to, country, found)
+            if any(found.values()):  # GitHub refuses empty files
+                write(said.to, country, found)
+            else:
+                print(f'{country}: nothing sure enough, so no list')
         except Exception as problem:  # one country must not stop the others
             failed.append(country)
             print(f'{country}: {problem}', flush=True)
