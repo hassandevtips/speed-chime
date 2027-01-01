@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2 # Geofabrik is a free service
       matrix:
         include:
           - { file: pakistan.map, from: asia/pakistan }
@@ -51,6 +51,7 @@ jobs:
         if: env.WANTED == 'true'
         run: |
           export OSMOSIS_HOME=/tmp/osmosis POI_CREATION=false MAP_TAG_CONF_FILE=/tmp/mapping.xml DATA_PATH=/tmp/data MAPS_PATH=/tmp/maps POLY_PATH=/tmp/poly PROGRESS_LOGS=false JAVA_OPTS="-Xmx12g" JAVACMD_OPTIONS="-Xmx12g"
+          for i in $(seq 1 12); do curl -fsSIL -m 60 "https://download.geofabrik.de/$FROM-latest.osm.pbf" > /dev/null && break; echo "Geofabrik does not answer, waiting"; sleep 300; done
           bash /tmp/creator/map-creator.sh "$FROM" hd en,nl,fr,de,it,es 4 # the languages of the usual maps
           mv "/tmp/maps/v5/$FROM.map" "/tmp/$MAP" && ls -l "/tmp/$MAP"
       - name: Read it as the app does
