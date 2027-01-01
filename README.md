@@ -2,13 +2,13 @@
 
 # Speed Chime
 
-**A free car home screen and speed alert app for Pakistan, India, Saudi Arabia and the UAE, made for old Android car screens.**
+**A free car home screen and speed alert app for Pakistan, India and the Gulf, made for old Android car screens.**
 
 ### ✅ Works on Android 4.0 up to Android 14
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 21.1](https://speedchime.online/SpeedChime-21.1.apk) (8.8 MB, free, no account)
+### [⬇ Download version 21.2](https://speedchime.online/SpeedChime-21.2.apk) (9.3 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
@@ -27,7 +27,7 @@ works without internet while you drive.
   |---|---|---|
   | Pakistan | One map | 190 MB |
   | India | Six parts, as many as you need, or all in one | 120 to 520 MB each, or 1.5 GB |
-  | Saudi Arabia, UAE | One map of the Gulf states | 310 MB |
+  | Saudi Arabia, UAE, Qatar, Oman, Bahrain, Kuwait | One map of the Gulf states | 310 MB |
 
   One country at a time. Once a week, on Wi-Fi, the app gets newer maps by itself
 - **Drives on the left or on the right**, as in your country, with your lane, U-turns, side roads, traffic lights, railway crossings and toll booths ahead
@@ -120,8 +120,10 @@ Prayer times can differ from your mosque by some minutes.
 
 Developer: **Hassan Shahzad**
 
+Contributor: **Mohsan Hassan** ([mohsan-hassan](https://github.com/mohsan-hassan)) tests Speed Chime in his own car, adds speed cameras to OpenStreetMap and suggested many of its features.
+
 © Hassan Shahzad. All rights reserved. The app is free to use, but its source code is not public. The open source parts below keep their own licences.
 
 Map data © OpenStreetMap contributors (ODbL). Drawn with [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL 3) and
 [AndroidSVG](https://github.com/BigBadaboom/androidsvg) (Apache 2.0). Secure connections on Android 4 with
-[BearSSL](https://bearssl.org) (MIT). The New Year show uses [real recordings](https://speedchime.online/film-licences.txt) of fireworks (CC0). The car seen from the front is based on Car Concept by Darmstadt Graphics Group, for Khronos ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), changed. Details in [libs/README.txt](libs/README.txt).
+[BearSSL](https://bearssl.org) (MIT). The car seen from the front is based on Car Concept by Darmstadt Graphics Group, for Khronos ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), changed. Details in [libs/README.txt](libs/README.txt).

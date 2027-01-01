@@ -2,6 +2,30 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.2 (1 January 2027)
+
+**New**
+- Door light like the real ones: when a door opens, the name of your car shines on the ground in white and red, and a red strip of light glows inside the door. In all themes
+- "Speed camera ahead" is said early, 300 to 750 m before, at every speed. Near the camera "slow down" follows as before, when you are too fast
+- "Toll plaza ahead" (M-Tag) and "Check post ahead", with a voice in English and Hindi / Urdu and a picture on the road. They can be switched off in Settings
+- Toll plazas and check posts come with the weekly list of speed cameras, so a new one no longer waits for a new map. Only what is on OpenStreetMap is known
+- Cameras on a pole beside the road and toll booths side by side are found better
+- Aurora: the app buttons are on the right side now, near the driver. A switch in Settings, Home screen, puts them back on the left
+- The screen stays on while Speed Chime is open. It can be switched off in Settings
+- Songs of music apps on the car screen itself, such as YT Music, with picture and buttons (Android 5 and newer). Allow it once in Settings, Home screen. Only the song is read, never your notifications
+- 338 cars of 40 companies to choose from: Settings, Home screen, Name of your car. Any other name can be typed; its last word is the large one
+- The company logos are part of the light too, without the white plate behind them
+- Qatar, Oman, Bahrain and Kuwait, with the map of the Gulf states. In Kuwait speed cameras are neither shown nor said, because the law there forbids it
+- The developer can send a message to one country only
+
+**Removed**
+- The New Year fireworks and their button. Happy new year!
+
+**Fixed**
+- Bluetooth music on newer Autochips screens (Android 9 and similar): the app looked for the music service of the older ones. Not yet tried on such a screen
+- The list of speed cameras, toll plazas and check posts also updates on a phone's hotspot or a SIM. Before, it waited for real Wi-Fi, which many cars never have. Whole maps still wait for it
+- The car report now lists the parts of the Bluetooth app, and says why there are no speed cameras
+
 ## 21.1 (31 December 2026)
 
 **Changed**
