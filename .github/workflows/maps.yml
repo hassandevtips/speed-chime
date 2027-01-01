@@ -51,12 +51,12 @@ jobs:
         if: env.WANTED == 'true'
         run: |
           export OSMOSIS_HOME=/tmp/osmosis POI_CREATION=false MAP_TAG_CONF_FILE=/tmp/mapping.xml DATA_PATH=/tmp/data MAPS_PATH=/tmp/maps POLY_PATH=/tmp/poly PROGRESS_LOGS=false JAVA_OPTS="-Xmx12g" JAVACMD_OPTIONS="-Xmx12g"
-          bash /tmp/creator/map-creator.sh "$FROM" hd
+          bash /tmp/creator/map-creator.sh "$FROM" hd en,nl,fr,de,it,es 4 # the languages of the usual maps
           mv "/tmp/maps/v5/$FROM.map" "/tmp/$MAP" && ls -l "/tmp/$MAP"
       - name: Read it as the app does
         if: env.WANTED == 'true'
         run: |
-          cd /tmp && java -cp "mapsforge-core-0.9.1.jar:mapsforge-map-0.9.1.jar:mapsforge-map-reader-0.9.1.jar" -Xmx6g "$GITHUB_WORKSPACE/maps/Look.java" "$MAP"
+          cd /tmp && java -cp "mapsforge-core-0.9.1.jar:mapsforge-map-0.9.1.jar:mapsforge-map-reader-0.9.1.jar" -Xmx6g "$GITHUB_WORKSPACE/maps/Look.java" "$MAP" ours
           curl -fsS "http://ftp-stud.hs-esslingen.de/pub/Mirrors/download.mapsforge.org/maps/v5/$FROM.map" -o usual.map && java -cp "mapsforge-core-0.9.1.jar:mapsforge-map-0.9.1.jar:mapsforge-map-reader-0.9.1.jar" -Xmx6g "$GITHUB_WORKSPACE/maps/Look.java" usual.map || echo "The usual map could not be compared"
           if [ -f usual.map ] && [ $(stat -c %s "$MAP") -lt $(( $(stat -c %s usual.map) * 7 / 10 )) ]; then echo "Much smaller than the usual map"; exit 1; fi
       - name: Offer it to the app

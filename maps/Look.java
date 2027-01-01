@@ -18,7 +18,7 @@ public class Look {
         int x1 = MercatorProjection.longitudeToTileX(all.minLongitude, zoom), x2 = MercatorProjection.longitudeToTileX(all.maxLongitude, zoom);
         int y1 = MercatorProjection.latitudeToTileY(all.maxLatitude, zoom), y2 = MercatorProjection.latitudeToTileY(all.minLatitude, zoom);
         for (int x = x1; x <= x2; x++) for (int y = y1; y <= y2; y++) {
-            MapReadResult r = map.readMapData(new Tile(x, y, zoom, 256));
+            MapReadResult r = map.readMapData(new Tile(x * 8, y * 8, (byte) 17, 256), new Tile(x * 8 + 7, y * 8 + 7, (byte) 17, 256)); // at 17 every sign is there
             if (r == null) continue;
             ways += r.ways.size();
             for (PointOfInterest p : r.pointOfInterests) for (Tag t : p.tags)
@@ -27,6 +27,7 @@ public class Look {
         for (String sign : "highway=speed_camera barrier=toll_booth barrier=checkpoint traffic_calming=hump traffic_calming=bump traffic_calming=table highway=traffic_signals highway=mini_roundabout railway=level_crossing amenity=fuel amenity=hospital amenity=restaurant amenity=place_of_worship".split(" "))
             System.out.println("  " + sign + " " + found.getOrDefault(sign, 0));
         System.out.println("  ways " + ways);
+        if (args.length > 1 && map.getMapFileInfo().languagesPreference == null) throw new IllegalStateException("no English names");
         if (ways < 1000) throw new IllegalStateException("almost empty");
     }
 }
