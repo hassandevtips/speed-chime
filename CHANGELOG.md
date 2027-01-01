@@ -2,6 +2,11 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 22.4 (1 January 2027)
+
+**In test** (only for cars with "Get test versions" switched on in Settings)
+- My car on my phone waits for its own address. Until then it cannot be switched on, shows no code and sends nothing
+
 ## 22.3 (1 January 2027)
 
 **In test** (only for cars with "Get test versions" switched on in Settings)
