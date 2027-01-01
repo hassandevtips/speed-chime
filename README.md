@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 22.0](https://speedchime.online/SpeedChime-22.0.apk) (9.6 MB, free, no account)
+### [⬇ Download version 22.1](https://speedchime.online/SpeedChime-22.1.apk) (9.6 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 

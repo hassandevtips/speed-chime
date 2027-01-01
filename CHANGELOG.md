@@ -2,6 +2,12 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 22.1 (1 January 2027)
+
+**Fixed**
+- Map downloads failed at the end on many car screens: after a lost connection the rest could come from another version of the map, and the two halves did not fit. Now the app notices it before it goes on, and begins that map again. The old map stayed in use all the time
+- On a weak connection a large map goes on at the same server as long as anything arrives, and no longer begins again at another one
+
 ## 22.0 (1 January 2027)
 
 **New**
