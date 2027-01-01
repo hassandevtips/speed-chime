@@ -44,9 +44,9 @@ def open_overture():
 
 
 def country_boxes(db, release):
-    """{code: (west, south, east, north)} of every country in the world."""
+    """{code: (west, south, east, north)} of every country in the world, and of places like Hong Kong or Greenland."""
     rows = db.execute(f"""SELECT country, MIN(bbox.xmin), MIN(bbox.ymin), MAX(bbox.xmax), MAX(bbox.ymax)
-        FROM read_parquet('{release}/theme=divisions/type=division_area/*') WHERE subtype = 'country' GROUP BY country""").fetchall()
+        FROM read_parquet('{release}/theme=divisions/type=division_area/*') WHERE subtype IN ('country', 'dependency') GROUP BY country""").fetchall()
     return {r[0]: r[1:] for r in rows if r[0] and re.fullmatch('[A-Z]{2}', r[0])}
 
 
@@ -141,7 +141,8 @@ def main():
     wanted = sorted(boxes) if [c.lower() for c in said.countries] == ['all'] else [c.upper() for c in said.countries]
     unknown = [c for c in wanted if c not in boxes]
     if unknown:
-        sys.exit('No such country: ' + ', '.join(unknown))
+        print('Overture does not know: ' + ', '.join(unknown), flush=True)
+        wanted = [c for c in wanted if c in boxes]
     failed = []
     for country in wanted:
         try:
