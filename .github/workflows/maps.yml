@@ -6,7 +6,7 @@ on:
     inputs:
       only: { description: "One map, for example pakistan.map. Empty: all", default: "" }
 permissions: { contents: write }
-concurrency: maps
+concurrency: { group: "maps-${{ inputs.only }}" }
 jobs:
   map:
     runs-on: ubuntu-24.04
@@ -38,7 +38,7 @@ jobs:
           sudo apt-get -qq update && sudo apt-get -qq install gdal-bin python3-gdal bc
           M=https://repo1.maven.org/maven2/org/mapsforge W=0.25.0 R=0.9.1
           cd /tmp && curl -fsSL https://github.com/openstreetmap/osmosis/releases/download/0.49.2/osmosis-0.49.2.zip -o o.zip && unzip -q o.zip && mv osmosis-0.49.2 osmosis
-          curl -fsSL $M/mapsforge-map-writer/$W/mapsforge-map-writer-$W-jar-with-dependencies.jar -o osmosis/lib/map-writer.jar
+          curl -fsSL $M/mapsforge-map-writer/$W/mapsforge-map-writer-$W-jar-with-dependencies.jar -o writer.jar && mkdir -p ~/.openstreetmap/osmosis/plugins && mv writer.jar ~/.openstreetmap/osmosis/plugins/
           for a in core map map-reader; do curl -fsSLO $M/mapsforge-$a/$R/mapsforge-$a-$R.jar; done
           git clone -q --depth 1 https://github.com/mapsforge/mapsforge-creator creator
           curl -fsSL https://raw.githubusercontent.com/mapsforge/mapsforge/$W/mapsforge-map-writer/src/main/config/tag-mapping.xml -o usual.xml
@@ -64,3 +64,14 @@ jobs:
         run: |
           gh release view maps -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create maps -R "$GITHUB_REPOSITORY" --latest=false --title "Fresh maps" --notes "Offline maps for Speed Chime, built every week from OpenStreetMap data of Geofabrik. The app gets them by itself. © OpenStreetMap contributors, ODbL." || true
           gh release upload maps "/tmp/$MAP" --clobber -R "$GITHUB_REPOSITORY"
+  places:
+    if: inputs.only == '' || inputs.only == 'places'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb && python3 maps/overture.py && ls -l /tmp/places-*.txt && shuf -n 12 /tmp/places-PK.txt
+      - run: |
+          gh release view maps -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create maps -R "$GITHUB_REPOSITORY" --latest=false --title "Fresh maps" --notes "Offline maps for Speed Chime, built every week from OpenStreetMap data of Geofabrik. The app gets them by itself. © OpenStreetMap contributors, ODbL. Pumps, hospitals and restaurants in places-*.txt: Overture Maps Foundation, overturemaps.org." || true
+          gh release upload maps /tmp/places-*.txt --clobber -R "$GITHUB_REPOSITORY"
