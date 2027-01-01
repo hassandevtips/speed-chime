@@ -89,10 +89,12 @@ def osm_places(country):
 def missing(wanted, known, metres=SAME_PLACE):
     """Those of wanted with no known one near them, and each of wanted once."""
     step = metres / 111195
+    farthest = max((abs(p[0]) for p in list(wanted) + list(known)), default=0)
+    wide = step / max(0.01, math.cos(math.radians(min(farthest + 1, 89))))  # one width for all, so that neighbours are always found
     grid = {}
 
     def cell(lat, lng):
-        return int(lat // step), int(lng * max(0.01, math.cos(math.radians(round(lat)))) // step)
+        return int(lat // step), int(lng // wide)
 
     def near(lat, lng):
         y, x = cell(lat, lng)
