@@ -2,13 +2,13 @@
 
 # Speed Chime
 
-**A free car home screen and speed alert app for Pakistan, India and the Gulf, made for old Android car screens.**
+**A free car home screen and speed alert app made in Pakistan for old Android car screens.**
 
 ### ✅ Works on Android 4.0 up to Android 14
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 21.2](https://speedchime.online/SpeedChime-21.2.apk) (9.3 MB, free, no account)
+### [⬇ Download version 21.5](https://speedchime.online/SpeedChime-21.5.apk) (9.5 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
@@ -19,7 +19,7 @@ Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install i
 Many cars have an Android screen that is too old for today's apps. Speed Chime gives these screens a modern look, and it
 works without internet while you drive.
 
-## Made in Pakistan, for four countries
+## Made in Pakistan, for 209 countries
 
 - **Offline maps** with streets and shops. Choose your country in Settings, Map and weather, and download once on Wi-Fi:
 
@@ -28,31 +28,34 @@ works without internet while you drive.
   | Pakistan | One map | 190 MB |
   | India | Six parts, as many as you need, or all in one | 120 to 520 MB each, or 1.5 GB |
   | Saudi Arabia, UAE, Qatar, Oman, Bahrain, Kuwait | One map of the Gulf states | 310 MB |
+  | About 200 more | One map, or parts for large countries such as the USA, Germany and Brazil | shown before the download |
 
-  One country at a time. Once a week, on Wi-Fi, the app gets newer maps by itself
+  One country at a time. The maps of Pakistan, India and the Gulf are built fresh every week from OpenStreetMap ([how](maps/README.md)), the others come from the mapsforge project; on Wi-Fi the app gets a newer one by itself about once a month, or every week if you like
+- **Add a place** the map does not have, such as a new petrol pump, U-turn or check post: press and hold on the map. You see it at once, and other drivers get it after a check
 - **Drives on the left or on the right**, as in your country, with your lane, U-turns, side roads, traffic lights, railway crossings and toll booths ahead
 - **Speed limits and lanes from the map**, with your own limits for motorways, main roads and streets
 - **Prayer times and Qibla** from the place of your car, without internet (the usual method of your country; you can change it)
 - **Weather for 7 days, also without internet**, for your place, and in Pakistan also the main cities, with a warning before fog
 - **Bismillah on the home screen**, or Salam, Mashallah or your own words
 
-The speed alerts, home screen, music page and prayer times also work in other countries. There is no offline map for them yet.
+Speeds are in km/h everywhere, also in countries that use miles.
 
 ## What it does
 
 **Speed**
 - Soft chimes above your speeds, also in the background and after the car was off
-- **Mute button** on the home screen: one tap switches all alert sounds off, and the warnings still show
+- **Mute button** on the home screen: one tap silences the alerts and the music, the next brings them back. Warnings still show
 - Every alert has the same soft volume, whether the music is loud, low or muted
 - Speed zones for places you choose, and a log of the last 7 days with map
 - Reminders to switch the headlights on at night and off in the morning, for a break, and for prayer times, with a natural voice in English or Hindi / Urdu
 - Voice helpers, each with its own switch: speed camera or sharp bend ahead when you are too fast, fuel low and the next station on your road, rain or fog soon, which door is open, indicator left on, take your phone, service due
 
 **Home screen**
+- **HUD for the night**: only speed, limit and warnings on black, in white, amber or green, with a mirror for the windscreen
 - A real 3D car in nine colours, or one of twelve other shapes, on a moving road with real bends. Trees and street lamps appear only where the map has them
 - **51 themes**: seventeen kinds, each for day, dusk and night, also changing by itself:
   - Cockpit, cards in three columns: song, alerts and weather, the live map over the road, and the speed over your car from the front
-  - Aurora, with the apps in a column on the left: a tall card with your speed, limit, car and fuel, the live map with what comes next, the song, quick buttons for the connections, and the next prayer and service
+  - Aurora, with the apps in a column on the right or the left: a tall card with your speed, limit, car and fuel, the live map with what comes next, the song, quick buttons for the connections, and the next prayer and service
   - Calm, with your car from above: its doors, lights and boot while parked, and the road with the next U-turn or signal while driving
   - Dots, with a ring of dots for the speed, the road on one side and the song on the other
   - Glow, a dark road lit red along its edges, with a large speed
@@ -99,7 +102,7 @@ The speed alerts, home screen, music page and prayer times also work in other co
 
 **A speed limit or a lane is wrong.** This data comes from [OpenStreetMap](https://www.openstreetmap.org), where anyone can correct it. Hold the road on the home screen to set the lanes yourself.
 
-**What does it send?** There is no account and no tracking of people. Your trips stay on the car screen. The home screen can show a small picture from a sponsor; the app then counts how often it was seen and tapped, and whether the car was moving. Once after installing, and once a week while you use it, the app adds one to a public counter at [Abacus](https://v2.jasoncameron.dev/abacus). After an update check on Wi-Fi it can also send the developer a random number, the app version, the Android version, the screen model, the car company you choose from a list and what went wrong in the app, to count cars and fix problems. If you tap **Send car report to the developer**, it also sends what that report holds: the names of your car screen's built-in apps, services, messages and settings, numbers that changed while you tested, the last error and your own words. Never your name, number plate, place or trips. You can switch this off in Settings, Update and about. It goes online only for updates, for the weather (it asks [Open-Meteo](https://open-meteo.com) for your area, about 10 km exact), for lanes and limits (it asks OpenStreetMap for the area around you), for the album picture (it asks Apple with the names of the song and singer), and without the offline map also for map pictures and the name of the road you are on (it asks OpenStreetMap with your position).
+**What does it send?** There is no account and no tracking of people. Your trips stay on the car screen. The home screen can show a small picture from a sponsor; the app then counts how often it was seen and tapped, and whether the car was moving. Once after installing, and once a week while you use it, the app adds one to a public counter at [Abacus](https://v2.jasoncameron.dev/abacus). After an update check on Wi-Fi it can also send the developer a random number, the app version, the Android version, the screen model, the car company you choose from a list and what went wrong in the app, to count cars and fix problems. If you tap **Send car report to the developer**, it also sends what that report holds: the names of your car screen's built-in apps, services, messages and settings, numbers that changed while you tested, the last error and your own words. A place you add to the map yourself is sent alone, without who added it. When you wrote to the developer, the app asks with the random number for the answer. Never your name, number plate, where you are or your trips. You can switch this off in Settings, Update and about. It goes online only for updates, for the weather (it asks [Open-Meteo](https://open-meteo.com) for your area, about 10 km exact), for lanes and limits (it asks OpenStreetMap for the area around you), for the album picture (it asks Apple with the names of the song and singer), and without the offline map also for map pictures and the name of the road you are on (it asks OpenStreetMap with your position).
 
 **It says "App not installed", or does not install?** Get the newest version here: versions before 17.3 do not install on every new screen. Delete the old file and download it again. On Android 8 or newer, turn on **Allow from this source** for the browser or file manager you open it with. If Google Play Protect says the app was made for an older Android, that is true: tap **More details**, then **Install anyway**, if you trust the app.
 
@@ -124,6 +127,6 @@ Contributor: **Mohsan Hassan** ([mohsan-hassan](https://github.com/mohsan-hassan
 
 © Hassan Shahzad. All rights reserved. The app is free to use, but its source code is not public. The open source parts below keep their own licences.
 
-Map data © OpenStreetMap contributors (ODbL). Drawn with [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL 3) and
+Map data © OpenStreetMap contributors (ODbL). More petrol pumps, hospitals and restaurants from the [Overture Maps Foundation](https://overturemaps.org) ([sources](https://docs.overturemaps.org/attribution/)). Drawn with [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL 3) and
 [AndroidSVG](https://github.com/BigBadaboom/androidsvg) (Apache 2.0). Secure connections on Android 4 with
 [BearSSL](https://bearssl.org) (MIT). The car seen from the front is based on Car Concept by Darmstadt Graphics Group, for Khronos ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), changed. Details in [libs/README.txt](libs/README.txt).

@@ -2,6 +2,20 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.5 (1 January 2027)
+
+**New**
+- HUD for the night: a pure black screen with only the speed, the limit and what matters ahead (camera, toll, check post, railway crossing, speed breaker, sharp bend). Dim white, amber or green, four steps of brightness, and a mirror for the windscreen. Settings, Home screen, or its own icon in the list of all apps. Tap the screen for the buttons
+- Two fingers zoom the map on the home screen, in every theme that has a map. One tap still opens the large map
+- 209 countries to choose from, each with its offline map, side of the road, money and usual prayer times. Large countries such as the USA, Germany or Brazil come in parts: take only what you need
+- Petrol pumps, hospitals and restaurants from Overture Maps for all of them
+- Speed cameras are neither shown nor said where the law forbids it: Germany, France, Switzerland, Liechtenstein, Cyprus, North Macedonia and Kuwait
+
+**Fixed**
+- The mute button also silences the music, and gives it back at the same volume with the next tap. Before, it silenced only the alerts, so it looked as if it did nothing. Settings, Home screen has a switch for alerts only
+
+Speed is in km/h everywhere, also in countries that use miles.
+
 ## 21.3 (1 January 2027, test version)
 
 **New**
