@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 21.6](https://speedchime.online/SpeedChime-21.6.apk) (9.5 MB, free, no account)
+### [⬇ Download version 21.7](https://speedchime.online/SpeedChime-21.7.apk) (9.5 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
@@ -44,7 +44,7 @@ Speeds are in km/h everywhere, also in countries that use miles.
 
 **Speed**
 - Soft chimes above your speeds, also in the background and after the car was off
-- **Mute button** on the home screen: one tap silences the alerts and the music, the next brings them back. Warnings still show
+- **Mute button** on the home screen: one tap switches all alert sounds off, and the warnings still show
 - Every alert has the same soft volume, whether the music is loud, low or muted
 - Speed zones for places you choose, and a log of the last 7 days with map
 - Reminders to switch the headlights on at night and off in the morning, for a break, and for prayer times, with a natural voice in English or Hindi / Urdu

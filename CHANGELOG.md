@@ -2,6 +2,11 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.7 (1 January 2027)
+
+**Changed**
+- The mute button silences only the alerts of Speed Chime again. The music plays on; its own buttons pause it
+
 ## 21.6 (1 January 2027)
 
 **Changed**
