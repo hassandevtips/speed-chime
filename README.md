@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 21.5](https://speedchime.online/SpeedChime-21.5.apk) (9.5 MB, free, no account)
+### [⬇ Download version 21.6](https://speedchime.online/SpeedChime-21.6.apk) (9.5 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
@@ -51,7 +51,7 @@ Speeds are in km/h everywhere, also in countries that use miles.
 - Voice helpers, each with its own switch: speed camera or sharp bend ahead when you are too fast, fuel low and the next station on your road, rain or fog soon, which door is open, indicator left on, take your phone, service due
 
 **Home screen**
-- **HUD for the night**: only speed, limit and warnings on black, in white, amber or green, with a mirror for the windscreen
+- **Night screen**: only speed, limit and warnings on black, in white, amber or green
 - A real 3D car in nine colours, or one of twelve other shapes, on a moving road with real bends. Trees and street lamps appear only where the map has them
 - **51 themes**: seventeen kinds, each for day, dusk and night, also changing by itself:
   - Cockpit, cards in three columns: song, alerts and weather, the live map over the road, and the speed over your car from the front

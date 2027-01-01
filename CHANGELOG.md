@@ -2,6 +2,14 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.6 (1 January 2027)
+
+**Changed**
+- The HUD is called Night screen now, and its mirror button is gone: a car screen is fixed in the dashboard and cannot shine on the windscreen
+
+**Fixed**
+- The mute button has a second way for car screens that do not let apps set the volume, and the car report says what it did
+
 ## 21.5 (1 January 2027)
 
 **New**
