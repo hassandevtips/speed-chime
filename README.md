@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 22.1](https://speedchime.online/SpeedChime-22.1.apk) (9.6 MB, free, no account)
+### [⬇ Download version 22.2](https://speedchime.online/SpeedChime-22.2.apk) (9.7 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
@@ -38,7 +38,7 @@ works without internet while you drive.
 - **Weather for 7 days, also without internet**, for your place, and in Pakistan also the main cities, with a warning before fog
 - **Bismillah on the home screen**, or Salam, Mashallah or your own words
 
-Speeds are in km/h everywhere, also in countries that use miles.
+Miles, mph and the limits on the signs in the UK and the USA, kilometres everywhere else. You can choose it yourself.
 
 ## What it does
 
@@ -69,6 +69,8 @@ Speeds are in km/h everywhere, also in countries that use miles.
   - Full info and Royal, with fuel, prayer times, weather, doors, mileage, car care and more at one look
 - **Welcome light**: open a door, and a light with your own logo picture, the name of your car or wings shines on the ground beside it, in every theme
 - **Weather and the next prayer** on the home screen of every theme. Rain, storm, snow and fog are also drawn over the road, from the forecast for this hour
+- **Help, also without internet:** where you are with a code for your phone, the emergency numbers of your country (130 countries), and the nearest hospitals and petrol pumps
+- **Light waves while music plays**, along both sides of the road and around the parked car
 - **Car care:** enter when the oil, tyres, filters, battery and eight more were done last, and see the kilometres and days left, the expected day, the history and the cost. The fuel log takes small fills too, and adds an estimate by itself when the range jumps up
 - **Fuel gauge** from E to F with the litres left, from the kilometres left that the car reports, and the fuel average in km per litre on every theme
 - Above 40 km/h the road and the map rise to a bird view and show more of the way; when you slow down they glide back
@@ -129,6 +131,6 @@ Contributor: **Mohsan Hassan** ([mohsan-hassan](https://github.com/mohsan-hassan
 
 © Hassan Shahzad. All rights reserved. The app is free to use, but its source code is not public. The open source parts below keep their own licences.
 
-Map data © OpenStreetMap contributors (ODbL). More petrol pumps, hospitals and restaurants from the [Overture Maps Foundation](https://overturemaps.org) ([sources](https://docs.overturemaps.org/attribution/)). Drawn with [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL 3) and
+Map data © OpenStreetMap contributors (ODbL). More petrol pumps, hospitals and restaurants from the [Overture Maps Foundation](https://overturemaps.org) ([sources](https://docs.overturemaps.org/attribution/)). QR codes follow [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (MIT). Drawn with [mapsforge](https://github.com/mapsforge/mapsforge) (LGPL 3) and
 [AndroidSVG](https://github.com/BigBadaboom/androidsvg) (Apache 2.0). Secure connections on Android 4 with
 [BearSSL](https://bearssl.org) (MIT). The car seen from the front is based on Car Concept by Darmstadt Graphics Group, for Khronos ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), changed. Details in [libs/README.txt](libs/README.txt).

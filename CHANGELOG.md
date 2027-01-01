@@ -2,6 +2,14 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 22.2 (1 January 2027)
+
+**New**
+- Help, for a breakdown or an accident: the red button at the top right of the home screen, or Help in the list of all apps. It shows the road and place you are at, with a code: scan it with your phone to open the place in maps or send it to somebody. Below it the emergency numbers of your country, and beside it the nearest hospitals and petrol pumps with direction and distance. Works without internet. Only numbers that three independent lists agree on are shown, for 130 countries
+- Miles for the UK and the USA: speed in mph, speed limits exactly as on the signs, distances in miles and yards, in the USA in miles and feet, and fuel in miles per gallon. In the USA also gallons and Fahrenheit. All other countries stay in kilometres. Settings, Home screen, Speed and distance in, lets you choose yourself
+- Light waves while music plays: ribbons of light flow along both sides of the road, in every theme with a road and in its own colours. In Calm, bars move around the parked car. They turn weak when a camera, sharp bend or speed breaker is near, and when you are too fast. Their rhythm is not the sound itself, because for that Android wants the right to record. A switch in Settings, Home screen, turns them off
+- Car computer, what is wrong? A page in plain words, in English, Urdu and Hindi: whether your car's computer talks to the screen, what you can check yourself, and what to show the electrician. Settings, My car, Doors, lights and indicators
+
 ## 22.1 (1 January 2027)
 
 **Fixed**
