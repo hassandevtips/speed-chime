@@ -73,7 +73,7 @@ jobs:
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q duckdb && python3 maps/find_places.py ${{ inputs.countries || 'PK IN SA AE QA OM BH KW' }} --to /tmp && ls -l /tmp/places-*
+      - run: pip install -q duckdb && python3 maps/find_places.py ${{ inputs.countries || 'all --all-places' }} --to /tmp && ls -l /tmp/places-*
       - run: |
           gh release view maps -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create maps -R "$GITHUB_REPOSITORY" --latest=false --title "Fresh maps" --notes "Offline maps for Speed Chime, built every week from OpenStreetMap data of Geofabrik. The app gets them by itself. © OpenStreetMap contributors, ODbL. Pumps, hospitals and restaurants in places-*.txt: Overture Maps Foundation, overturemaps.org." || true
           gh release upload maps /tmp/places-*.txt /tmp/places-*.csv --clobber -R "$GITHUB_REPOSITORY"
