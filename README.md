@@ -8,13 +8,13 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 21.7](https://speedchime.online/SpeedChime-21.7.apk) (9.5 MB, free, no account)
+### [⬇ Download version 21.8](https://speedchime.online/SpeedChime-21.8.apk) (9.6 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
 [What changed in each version](CHANGELOG.md)
 
-<p align="center"><img src="docs/home.png" width="860" alt="The home screen in some of its 51 looks"></p>
+<p align="center"><img src="docs/home.png" width="860" alt="The home screen in some of its 57 looks"></p>
 
 Many cars have an Android screen that is too old for today's apps. Speed Chime gives these screens a modern look, and it
 works without internet while you drive.
@@ -53,8 +53,10 @@ Speeds are in km/h everywhere, also in countries that use miles.
 **Home screen**
 - **Night screen**: only speed, limit and warnings on black, in white, amber or green
 - A real 3D car in nine colours, or one of twelve other shapes, on a moving road with real bends. Trees and street lamps appear only where the map has them
-- **51 themes**: seventeen kinds, each for day, dusk and night, also changing by itself:
+- **57 themes**: nineteen kinds, each for day, dusk and night, also changing by itself:
   - Cockpit, cards in three columns: song, alerts and weather, the live map over the road, and the speed over your car from the front
+  - Halo, with a ring of light around your car: it fills with your speed, turns red over the limit and glows at an open door. The main colour is yours: mint, ice blue, blue, violet, pink or white
+  - Live, with the song in front: a large cover, its bars behind your car, and the whole screen in the colour of the cover. You can put a picture of your own behind the car
   - Aurora, with the apps in a column on the right or the left: a tall card with your speed, limit, car and fuel, the live map with what comes next, the song, quick buttons for the connections, and the next prayer and service
   - Calm, with your car from above: its doors, lights and boot while parked, and the road with the next U-turn or signal while driving
   - Dots, with a ring of dots for the speed, the road on one side and the song on the other

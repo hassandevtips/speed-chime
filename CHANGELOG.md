@@ -2,6 +2,18 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 21.8 (1 January 2027)
+
+**New**
+- Live, a new theme for night, dusk and day with your song in front: a large cover, bars behind the car that fill as the song plays, and the whole screen in the colour of the cover. Put a picture of your own behind the car in Settings, Home screen: it stays on the car screen and is never sent. Songs without a cover take the main colour you chose
+- Halo, a new theme for night, dusk and day: a ring of light on the road around your car. It fills with your speed, turns red over the limit, and glows orange at an open door. Beside it what comes next, the song, the live map, the next prayer and the fuel; while parked your drive of today. Its main colour can be chosen in Settings, Home screen: mint, ice blue, blue, violet, pink or white
+- Hospitals are shown with their name, in every theme: beside the hospital sign of what comes next, and in the line with the road and the places ahead
+- Hong Kong, Macao, Greenland, Guam and eleven more places have their list of pumps, hospitals and restaurants too
+- Every signal of the car on one page: tap "Car computer: connected" in Settings, My car, Doors, lights and indicators. On top what is known by name, such as doors, engine speed, battery and fuel range; below all signals with their values
+
+**Fixed**
+- Places that have only an English name on the map had "en" before it
+
 ## 21.7 (1 January 2027)
 
 **Changed**
