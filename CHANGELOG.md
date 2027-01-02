@@ -2,6 +2,14 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 23.3 (2 January 2027)
+
+**New**
+- Safar ki dua. Switch it on in Settings, under the prayer times. When a drive starts, the dua for a journey (Sahih Muslim 1342) shows in Arabic with its meaning for 45 seconds. The music pauses and the alert sounds wait until it is done; the speed and the warnings on the screen go on. Once for each journey, and only over Speed Chime's own screen, never over a map
+
+**Fixed**
+- Some car screens play the phone's music only after their own Bluetooth music app was opened, and answered play with "Please open the BT music app". When play brings no music, Speed Chime now opens that app for you and comes back when the music plays
+
 ## 23.2 (2 January 2027)
 
 **Fixed**
