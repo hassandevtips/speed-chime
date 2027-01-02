@@ -2,6 +2,11 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 23.5 (2 January 2027)
+
+**New**
+- Safar ki dua: a button "Test at the next drive-off" in Settings. It forgets the last journey, so the dua comes as soon as the car moves again. For trying it or for a video
+
 ## 23.4 (2 January 2027)
 
 **New**
