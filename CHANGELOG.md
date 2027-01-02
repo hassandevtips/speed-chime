@@ -2,6 +2,14 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 23.0 (2 January 2027)
+
+**New**
+- Weather page. Tap the weather on the home screen, or open "Speed Chime Weather" in the list of all apps. It says in one sentence when rain comes and goes, warns of fog, heavy rain and storms, and shows the next 12 hours and the next days. Behind it the sky of this hour moves: sun, stars, clouds, rain, snow or fog. It uses the forecast that is already saved on the car screen, so it works without internet
+
+**Changed**
+- The Help and Night buttons are a little smaller, so they do not touch the speed in any theme
+
 ## 22.9 (2 January 2027)
 
 **Changed**
