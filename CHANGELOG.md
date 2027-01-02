@@ -2,6 +2,11 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 22.8 (2 January 2027)
+
+**New**
+- A black "Night" button with a moon, beside Help on the home screen. One tap opens the night screen: only the speed, on black. Until the first tap it is marked as new
+
 ## 22.7 (2 January 2027)
 
 **Changed**
