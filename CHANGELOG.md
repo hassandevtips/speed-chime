@@ -2,6 +2,15 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 23.1 (2 January 2027)
+
+**New**
+- Weather page: tap a day to see that day, every 2 hours. On today, tap the chart to see the 12 hours after that
+- The Calm theme is marked "Recommended" where you choose a theme
+
+**Changed**
+- The fog on the weather page is softer
+
 ## 23.0 (2 January 2027)
 
 **New**
