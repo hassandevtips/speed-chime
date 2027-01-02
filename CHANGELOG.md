@@ -2,6 +2,11 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 23.4 (2 January 2027)
+
+**New**
+- Safar ki dua is now recited through the speakers of the car when a drive starts, while it shows on the screen. The music pauses and the alert sounds wait until the recitation is done. When Speed Chime is muted it is shown without sound
+
 ## 23.3 (2 January 2027)
 
 **New**

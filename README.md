@@ -8,7 +8,7 @@
 
 Minimum: Android 4.0. Maximum: Android 14. Android 15 and newer cannot install it yet.
 
-### [⬇ Download version 23.3](https://speedchime.online/SpeedChime-23.3.apk) (9.9 MB, free, no account)
+### [⬇ Download version 23.4](https://speedchime.online/SpeedChime-23.4.apk) (10.2 MB, free, no account)
 
 ### [▶ Try it in your browser](https://speedchime.online/)
 
