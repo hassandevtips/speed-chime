@@ -97,6 +97,13 @@ a{color:#8fa2ff;text-decoration:none}
 .car{position:static;margin:0;padding:0;background:none}
 .glass{position:relative;max-width:100%;margin:0 auto;border:7px solid #050507;border-radius:18px;background:#050507;box-shadow:0 0 0 1px #ffffff12,0 20px 50px #3d5afe26;overflow:hidden}
 .glass canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+#dua{position:absolute;inset:0;background:#0a0d14;color:#f3f1ff;font-family:BarlowCarLight,system-ui,sans-serif;container-type:inline-size}
+#dua[hidden]{display:none}
+#dua b{position:absolute;left:3%;top:2.6%;font-size:2.5cqw;font-weight:400;font-family:BarlowCar,system-ui,sans-serif}
+#dua button{position:absolute;right:2.5%;top:2%;font:inherit;font-size:2.3cqw;font-weight:500;color:#f3f1ff;background:#000;border:1px solid #ffffff46;border-radius:100px;padding:.8cqw 2.4cqw;cursor:pointer}
+#dua img{position:absolute;left:4%;top:10.5%;width:92%;height:60%;object-fit:contain}
+#dua p{position:absolute;left:5%;right:5%;top:71.5%;margin:0;text-align:center;font-size:1.8cqw;line-height:1.3;color:#c9c5e6}
+#dua i{position:absolute;left:0;bottom:0;height:.9%;width:100%;background:#58e0b0;transform-origin:center}
 #toast{min-height:40px;margin:10px 0 0;padding:0 12px;text-align:center;color:#9fb0ff;line-height:1.4;display:flex;align-items:center;justify-content:center;font-size:14.5px}
 #toast[hidden]{display:flex;visibility:hidden}
 
@@ -317,7 +324,7 @@ footer .support img{display:block;width:180px;height:auto}
 <section class="card viewer" id="demo">
 <div class="vhead"><span class="kick" style="margin:0;flex:1">Live demo &middot; tap the screen</span><div class="row needs" style="margin:0"><button type="button" id="auto" aria-pressed="false">Auto switch themes: off</button></div></div>
 <div id="play">
-<div class="car"><div class="glass"><canvas id="screen" width="1280" height="690" role="img" aria-label="The car home screen, live"></canvas></div><div id="toast" role="status">This screen is live. Tap it, or tap Take a test drive.</div></div>
+<div class="car"><div class="glass"><canvas id="screen" width="1280" height="690" role="img" aria-label="The car home screen, live"></canvas><div id="dua" hidden><b>Safar ki dua</b><button type="button" id="duaClose">Close</button><img src="try/safar_dua.png" alt="The dua for a journey, in Arabic" loading="lazy"><p>Allah is the Greatest (3 times). Glory to Him who put this at our service, for we could not have done it ourselves, and to our Lord we shall return. O Allah, we ask You on this journey for goodness and piety, and for deeds that please You. O Allah, make this journey easy for us and shorten its distance. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek Your protection from the hardship of travel, from a sad sight, and from a bad return to wealth and family. (Sahih Muslim 1342)</p><i id="duaBar"></i></div></div><div id="toast" role="status">This screen is live. Tap it, or tap Take a test drive.</div></div>
 <div class="in needs">
 <span class="kicker">Live demo</span>
 <h2 id="features">See a feature</h2>
@@ -335,6 +342,7 @@ footer .support img{display:block;width:180px;height:auto}
 <h3>Fuel</h3><label for="fuel">Fuel for <b id="fuelOut"></b></label><input id="fuel" type="range" min="0" max="600" step="10" value="400"></div>
 <div class="panel" data-tab="Themes"><div class="row" id="times"></div><div class="row pics" id="families"></div><h3>Screen</h3><div class="row" id="screens"></div></div>
 <div class="panel" data-tab="Voice"><div class="row"><button type="button" id="mute" aria-pressed="false">Mute all alerts</button></div><div class="row" id="languages"></div><div class="row" id="phrases"></div>
+<h3>Safar ki dua</h3><div class="row"><button type="button" id="duaNow">Recite the dua now</button><button type="button" id="duaAuto" aria-pressed="false">When a drive starts</button></div><p class="note">In the app you switch it on in Settings, under the prayer times. When the car drives off after standing 10 minutes, the dua for a journey is recited through the speakers and shown on the screen. The music pauses and the alert sounds wait until it is done. Here: move the speed up from 0, or tap the first button.</p>
 <h3>Headlight reminder</h3><div class="row"><button type="button" id="nightDrive">Night drive, lights off</button><button type="button" id="dayDrive">Morning drive, lights on</button></div><p class="note" id="lightsNote" role="status">At 10 km/h you hear the reminder. By day it also comes when you only switch on Headlights below, after 5 seconds.</p></div>
 <div class="panel" data-tab="Doors and lights"><div class="row" id="signals"></div>
 <h3>Light on the ground</h3><div class="row" id="grounds"></div><p class="note">Open a door to see it. In the app you can choose your own logo picture, one for each car company. It turns white on dark themes and black on light ones.</p>
@@ -446,7 +454,7 @@ document.documentElement.classList.remove("old"); // this browser understands th
   function sound(name, volume, at) { const s = audio.createBufferSource(), g = audio.createGain(); s.buffer = sounds[name]; g.gain.value = volume; s.connect(g); g.connect(output); s.start(at); return s; }
   /** The chime, then the words, as in the app. */
   function say(phrase, chime, volume, times) {
-    if (state.muted) return true; // the warning still shows
+    if (state.muted || dua.open) return true; // the warning still shows
     const words = phrase + "_" + LANGUAGES[language];
     if (!audio || audio.state !== "running") return false;
     if (!sounds[words] || !sounds[chime]) { ready(words).catch(() => {}); ready(chime).catch(() => {}); return false; }
@@ -454,10 +462,28 @@ document.documentElement.classList.remove("old"); // this browser understands th
   }
   let playing = [];
   function play(name, volume, times = 1) {
-    if (state.muted) return true;
+    if (state.muted || dua.open) return true;
     if (!audio || audio.state !== "running" || !sounds[name]) return false;
     for (let i = 0; i < times; i++) playing.push(sound(name, volume, audio.currentTime + i));
     playing = playing.slice(-12); return true;
+  }
+  /** Safar ki dua, as in the app: recited and shown, and the other sounds wait. Once for each drive. */
+  const dua = { open: false, done: false, voice: null, timer: 0 };
+  function showDua() {
+    if (dua.open) return;
+    dua.open = dua.done = true; hush(); $("dua").hidden = false;
+    const bar = $("duaBar"), started = Date.now(); let length = 45000;
+    if (!state.muted) {
+      dua.voice = new Audio("try/safar_dua.mp3");
+      dua.voice.onloadedmetadata = () => { length = dua.voice.duration * 1000 + 2500; };
+      dua.voice.onended = () => { length = Date.now() - started + 2500; };
+      dua.voice.play().catch(() => {}); // a browser that wants a tap first: then it is read
+    }
+    dua.timer = setInterval(() => { const left = length - (Date.now() - started); bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, left / length)) + ")"; if (left <= 0) closeDua(); }, 200);
+  }
+  function closeDua() {
+    clearInterval(dua.timer); if (dua.voice) { dua.voice.pause(); dua.voice = null; }
+    dua.open = false; $("dua").hidden = true;
   }
   function hush() { for (const s of playing) try { s.stop(); } catch (e) {} playing = []; }
   function mute(on) {
@@ -509,7 +535,7 @@ document.documentElement.classList.remove("old"); // this browser understands th
     const box = $(id); box.replaceChildren(...names.map((name, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.onclick = () => { wake(); click(i, b); draw(); }; return b; }));
     const draw = () => [...box.children].forEach((b, i) => { const p = pressed(i); if (p !== null) b.setAttribute("aria-pressed", p); }); draw(); return draw;
   }
-  function setSpeed(v) { state.speed = Math.round(v); $("speed").value = v; $("shown").textContent = state.speed; car.speed$_int(state.speed); }
+  function setSpeed(v) { if (v < 1) dua.done = false; else if (v >= 5 && !dua.done && $("duaAuto").getAttribute("aria-pressed") === "true") showDua(); state.speed = Math.round(v); $("speed").value = v; $("shown").textContent = state.speed; car.speed$_int(state.speed); }
   const look = () => car.look$_int(state.family * 3 + state.time);
   const weather = () => { const [, code, degrees, metres, later] = WEATHER[state.weather]; car.weather$_int_double_double_boolean(code, degrees, metres, later); };
 
@@ -623,6 +649,9 @@ document.documentElement.classList.remove("old"); // this browser understands th
     await Promise.all([document.fonts.load("20px BarlowCar"), document.fonts.load("20px BarlowCarLight"), ...["bismillah", "salam", "mashallah", "car_base", "car_paint", "car_top_base", "car_top_paint", "car_front_base", "car_front_paint", "car_front_lamps"].map((n, i) => new Promise((ok, no) => { const p = new Image(); p.onload = () => { pictures[i + 1] = p; ok(); }; p.onerror = no; p.src = "try/" + n + ".png"; }))]);
     car = new Web().$i_int_int(W, H);
     weather(); look(); car.song$_boolean(true); setSpeed(0); car.start$();
+    $("duaNow").onclick = () => { wake(); dua.open ? closeDua() : showDua(); };
+    $("duaClose").onclick = closeDua;
+    $("duaAuto").onclick = e => e.currentTarget.setAttribute("aria-pressed", e.currentTarget.getAttribute("aria-pressed") !== "true");
     $("speed").oninput = e => { wake(); target = null; setSpeed(+e.target.value); };
     buttons("speeds", ["Stop", "City 30", "Road 62", "Fast 90", "Motorway 115"], () => null, i => { state.speedReal = state.speed; target = [0, 30, 62, 90, 115][i]; });
     let where = 0; buttons("sides", ["Left", "Right", "UK, miles", "USA, miles"], i => where === i, i => { where = i; car.country$_int(i); });
