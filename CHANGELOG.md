@@ -2,6 +2,14 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 23.2 (2 January 2027)
+
+**Fixed**
+- On some car screens (FYT) the screen went dark about a minute after the last touch, although "Keep the screen on" was switched on. Speed Chime now also asks in the older way that these screens listen to (#12)
+
+**Changed**
+- Night screen: what lies ahead, such as a speed camera, is now amber, so it stands out from the speed. Beside an amber speed it is white (#16)
+
 ## 23.1 (2 January 2027)
 
 **New**
