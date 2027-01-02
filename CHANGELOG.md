@@ -2,6 +2,11 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 22.7 (2 January 2027)
+
+**Changed**
+- Night screen: the ring around the speed limit is now red, as on the real road sign. It dims with the brightness steps (#16)
+
 ## 22.6 (2 January 2027)
 
 **Fixed**
