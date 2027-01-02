@@ -2,15 +2,16 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
-## 22.4 (1 January 2027)
+## 22.6 (2 January 2027)
 
-**In test** (only for cars with "Get test versions" switched on in Settings)
-- My car on my phone waits for its own address. Until then it cannot be switched on, shows no code and sends nothing
+**Fixed**
+- On Android 10 and newer the speed showed dashes and the distance stopped counting about a minute after another app, such as Google Maps, was opened. The speed now keeps running behind other apps (#21)
+- The time of a song went on during a phone call over Bluetooth. It now waits until the call is over (#20)
+- Chime and voice were very soft on some car screens, also with the volume at full. From 70% up, "Chime and voice volume" in Settings now also turns up the car screen itself for the moment of an alert. At 70% and below nothing changes (#17)
 
-## 22.3 (1 January 2027)
-
-**In test** (only for cars with "Get test versions" switched on in Settings)
-- My car on my phone: your phone shows where the car is parked, your trips with the speeds, and the songs you heard. It is off until you switch it on in Settings, and the car screen says at every start that it is on. Scan the code once, no account needed. Everything is locked in the car before it is sent, so only phones with your code can read it, not the developer and not the server. You see which phones look, one tap shuts them all out, and switching it off deletes everything. In a basement it shows the last place under the open sky, mostly the entrance
+**New**
+- Car care can be opened from Settings, under My car (#19)
+- The lists for "My music app" and the Bluetooth app are sorted from A to Z and show each app's picture (#18)
 
 ## 22.2 (1 January 2027)
 
