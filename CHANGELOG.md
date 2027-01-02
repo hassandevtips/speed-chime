@@ -2,6 +2,12 @@
 
 Every version of Speed Chime since the first public one, newest first. The newest version is always at [speedchime.online](https://speedchime.online/).
 
+## 22.9 (2 January 2027)
+
+**Changed**
+- The Toyota logo of the door light is a new, sharper picture in real chrome
+- Calm theme: the small lamps in the side mirrors now flash together with the indicator
+
 ## 22.8 (2 January 2027)
 
 **New**
